@@ -1,35 +1,40 @@
 import { onAuthStateChanged } from 'firebase/auth';
 import { useEffect } from 'react';
 import { Toaster } from 'react-hot-toast';
+import { Outlet, useLocation } from 'react-router-dom';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 import MainLayout from './layouts/MainLayout';
 import { auth } from './lib/firebase';
-import { setLoading, setUser } from './redux/feature/user/userSlice';
-import { useAppDispatch, useAppSelector } from './redux/hook';
+import { setInitializing, setUser } from './redux/feature/user/userSlice';
+import { useAppDispatch } from './redux/hook';
 
 function App() {
   const dispatch = useAppDispatch();
-  const { isLoading } = useAppSelector((state) => state.user);
-  console.log(isLoading);
+  const { pathname } = useLocation();
+  const isAuthPage =
+    pathname.startsWith('/login') || pathname.startsWith('/signup');
 
   useEffect(() => {
-    dispatch(setLoading(true));
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        dispatch(setUser(user.email));
-        dispatch(setLoading(false));
-      } else {
-        dispatch(setLoading(false));
-      }
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      dispatch(setUser(user?.email ?? null));
+      dispatch(setInitializing(false));
     });
+
+    return unsubscribe;
   }, [dispatch]);
+
   return (
-    <div className="max-w-6xl mx-auto">
+    <>
       <Toaster />
-      <MainLayout />
-    </div>
+      {isAuthPage ? (
+        <Outlet />
+      ) : (
+        <div className="mx-auto max-w-6xl">
+          <MainLayout />
+        </div>
+      )}
+    </>
   );
 }
 

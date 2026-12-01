@@ -31,7 +31,7 @@ const routes = createBrowserRouter([
   }, 
    {
     path: "/editbook",
-    element: <EditBook/>,
+    element: <PrivateRoute><EditBook/></PrivateRoute>,
   },
   {
     path: "/bookdetail/:id",

@@ -1,125 +1,175 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-
-
-
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { FcGoogle } from 'react-icons/fc';
-
-import { useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
-
-
+import { EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button, Input } from '@material-tailwind/react';
-import { googleLogin, loginUser } from '../../redux/feature/user/userSlice';
-import { useAppDispatch, useAppSelector } from '../../redux/hook';
 import toast from 'react-hot-toast';
-
-
+import {
+  clearError,
+  googleLogin,
+  loginUser,
+} from '../../redux/feature/user/userSlice';
+import { useAppDispatch, useAppSelector } from '../../redux/hook';
+import { EMAIL_PATTERN } from '../../lib/validation';
 
 interface LoginFormInputs {
   email: string;
   password: string;
 }
 
+interface LoginLocationState {
+  path?: string;
+}
+
 export function LoginForm() {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const {
     register,
     handleSubmit,
     formState: { errors },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
   } = useForm<LoginFormInputs>();
 
-  const { user, isLoading,isError,error } = useAppSelector((state) => state.user);
+  const { user, isLoading, isError, error } = useAppSelector(
+    (state) => state.user
+  );
   const dispatch = useAppDispatch();
-
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const onSubmit = (data: LoginFormInputs) => {
-    console.log(data);
+  const redirectPath =
+    (location.state as LoginLocationState | null)?.path ?? '/';
+  const authRequestInFlight = useRef(false);
 
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    dispatch(loginUser({ email: data.email, password: data.password }));
+  const onSubmit = async (data: LoginFormInputs) => {
+    if (isLoading || authRequestInFlight.current) return;
+
+    authRequestInFlight.current = true;
+
+    try {
+      await dispatch(loginUser(data)).unwrap();
+    } catch {
+      // The rejected state is surfaced by the toast effect below.
+    } finally {
+      authRequestInFlight.current = false;
+    }
   };
 
   useEffect(() => {
     if (user.email && !isLoading) {
-      navigate('/');
+      navigate(redirectPath, { replace: true });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.email, isLoading]);
+  }, [user.email, isLoading, navigate, redirectPath]);
 
-   useEffect(() => {
-    if (isError) {
+  useEffect(() => {
+    if (isError && error) {
       toast.error(error);
+      dispatch(clearError());
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isError,error]);
+  }, [isError, error, dispatch]);
 
-  const handleGoogleLogin=()=>{
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    dispatch(googleLogin())
-  }
+  const handleGoogleLogin = () => {
+    if (isLoading || authRequestInFlight.current) return;
+
+    authRequestInFlight.current = true;
+    void dispatch(googleLogin()).finally(() => {
+      authRequestInFlight.current = false;
+    });
+  };
 
   return (
-    <div className=''>
-     
-      <form onSubmit={handleSubmit(onSubmit)}>
-         
-        <div className="grid gap-2">
-          <div className="grid gap-1">
-            
-            <Input
-              id="email"
-              placeholder="name@example.com"
-              type="email"
-              autoCapitalize="none"
-              autoComplete="email"
-              autoCorrect="off"
-              {...register('email', { required: 'Email is required' })}
-            />
-            
-            {errors.email && <p>{errors.email.message}</p>}
-            <Input
-              id="password"
-              placeholder="your password"
-              type="password"
-              autoCapitalize="none"
-              autoComplete="password"
-              {...register('password', { required: 'Password is required' })}
-            />
-            {errors.password && <p>{errors.password.message}</p>}
-          </div>
-          <Button type='submit'>Login with email</Button>
+    <div className="space-y-5">
+      <form
+        className="space-y-4"
+        noValidate
+        onSubmit={(event) => {
+          void handleSubmit(onSubmit)(event);
+        }}
+      >
+        <div>
+          <Input
+            id="email"
+            type="email"
+            size="lg"
+            label="Email address"
+            autoCapitalize="none"
+            autoComplete="email"
+            autoCorrect="off"
+            error={Boolean(errors.email)}
+            icon={<EnvelopeIcon className="h-5 w-5" />}
+            {...register('email', {
+              required: 'Email is required',
+              pattern: {
+                value: EMAIL_PATTERN,
+                message: 'Enter a valid email address',
+              },
+            })}
+          />
+          {errors.email && (
+            <p role="alert" className="mt-1.5 text-sm text-red-500">
+              {errors.email.message}
+            </p>
+          )}
         </div>
+
+        <div>
+          <Input
+            id="password"
+            type="password"
+            size="lg"
+            label="Password"
+            autoCapitalize="none"
+            autoComplete="current-password"
+            autoCorrect="off"
+            error={Boolean(errors.password)}
+            icon={<LockClosedIcon className="h-5 w-5" />}
+            {...register('password', {
+              required: 'Password is required',
+            })}
+          />
+          {errors.password && (
+            <p role="alert" className="mt-1.5 text-sm text-red-500">
+              {errors.password.message}
+            </p>
+          )}
+        </div>
+
+        <Button
+          type="submit"
+          size="lg"
+          color="blue"
+          variant="gradient"
+          fullWidth
+          disabled={isLoading}
+          className="!font-medium"
+        >
+          {isLoading ? 'Signing in...' : 'Sign in'}
+        </Button>
       </form>
+
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t" />
+          <span className="w-full border-t border-blue-gray-100" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-background px-2 text-muted-foreground">
-            Or continue with
+        <div className="relative flex justify-center">
+          <span className="bg-white px-3 text-xs font-medium uppercase tracking-wider text-blue-gray-400">
+            or continue with
           </span>
         </div>
       </div>
-      
 
-    <div style={{display:'flex',justifyContent:'center'}}>
-       <Button
+      <Button
+        type="button"
         size="lg"
         variant="outlined"
         color="blue-gray"
-        className="flex items-center gap-3"
-             onClick={handleGoogleLogin}
+        fullWidth
+        disabled={isLoading}
+        className="flex items-center justify-center gap-3 !font-medium"
+        onClick={handleGoogleLogin}
       >
-       <FcGoogle />
+        <FcGoogle className="h-5 w-5" />
         Continue with Google
       </Button>
-     </div>
     </div>
   );
 }

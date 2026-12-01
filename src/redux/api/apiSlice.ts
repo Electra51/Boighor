@@ -7,6 +7,7 @@ import type {
   ICommentResponse,
   IDeleteBookArgs,
   IRegisterPayload,
+  IRegisterResponse,
 } from '../../types/globalTypes';
 
 export const api = createApi({
@@ -72,7 +73,7 @@ export const api = createApi({
       providesTags: ['comments'],
     }),
 
-    register: builder.mutation<void, IRegisterPayload>({
+    register: builder.mutation<IRegisterResponse, IRegisterPayload>({
       query: (data) => ({
         url: `/user`,
         method: 'POST',
