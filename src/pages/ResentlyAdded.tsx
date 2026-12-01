@@ -1,4 +1,4 @@
-import { ArrowRightIcon, BookOpenIcon } from '@heroicons/react/24/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
 import SingleCard from '../components/ui/SingleCard';
@@ -14,10 +14,6 @@ export default function ResentlyAdded() {
     <section aria-label="Recently added books" className="mx-auto max-w-7xl">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
-            <BookOpenIcon className="h-4 w-4" />
-            Fresh on the shelf
-          </span>
           <Typography
             variant="h2"
             color="blue-gray"

@@ -2,7 +2,6 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   BookOpenIcon,
-  SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { Carousel, Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
@@ -113,11 +112,6 @@ export default function Banner() {
 
             <div className="absolute inset-0 z-10 flex items-center px-6 sm:px-10 lg:px-20">
               <div className="max-w-xl text-white">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-blue-100 backdrop-blur">
-                  <SparklesIcon className="h-4 w-4" />
-                  {slide.eyebrow}
-                </span>
-
                 <Typography
                   variant="h1"
                   className="mt-5 !text-3xl !font-semibold !leading-tight text-white sm:!text-4xl lg:!text-5xl"

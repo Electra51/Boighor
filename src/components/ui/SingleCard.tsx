@@ -1,101 +1,111 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import {
   Card,
-  CardHeader,
   CardBody,
   CardFooter,
+  CardHeader,
   Typography,
-  Button,
-  IconButton,
 } from '@material-tailwind/react';
+import { useState } from 'react';
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  TagIcon,
+} from '@heroicons/react/24/outline';
 import { HeartIcon } from '@heroicons/react/24/solid';
-import { ArrowLongRightIcon } from '@heroicons/react/24/outline';
-import { IBook } from '../../types/globalTypes';
 import { Link } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../redux/hook';
-import { addToWishList } from '../../redux/feature/wishList/wishlistSlice';
+import { toast } from 'react-hot-toast';
 import { usePostWishListMutation } from '../../redux/api/apiSlice';
-import {  toast } from 'react-hot-toast';
+import { addToWishList } from '../../redux/feature/wishList/wishlistSlice';
+import { useAppDispatch } from '../../redux/hook';
+import type { IBook } from '../../types/globalTypes';
 
 interface IProps {
   card: IBook;
 }
 
 export default function SingleCard({ card }: IProps) {
-
-  // const notify=()=>{
-  //   toast.error('Please Login to continue')
-  // }
   const dispatch = useAppDispatch();
-  
-  const [postWishList, ss] = usePostWishListMutation();
-  console.log(ss)
-const { user } = useAppSelector((state) => state.user);
-console.log(user)
-  const handleAddBook = (card: IBook) => {
+  const [postWishList] = usePostWishListMutation();
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(card.image) && !imageFailed;
+
+  const handleAddBook = () => {
     dispatch(addToWishList(card));
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    postWishList(card);
-    toast.success('SuccessFully Added');
-    // console.log(book);
+    void postWishList(card);
+    toast.success('Added to wishlist');
   };
+
   return (
-    <Card className="flex h-full w-full max-w-[26rem] flex-col overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Card
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-blue-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-gray-900/10"
+    >
+      <CardHeader
+        floated={false}
+        shadow={false}
+        className="relative m-0 aspect-[3/4] overflow-hidden rounded-none"
+      >
+        {showImage ? (
+          <img
+            src={card.image}
+            alt={card.title}
+            onError={() => setImageFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-3 bg-blue-gray-50 px-6 text-center text-blue-gray-300">
+            <BookOpenIcon className="h-10 w-10" />
+            <span className="text-xs font-medium uppercase tracking-[0.15em]">
+              {card.title}
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-blue-gray-900/55 via-transparent to-transparent" />
 
-        <CardHeader floated={false} color="blue-gray">
-          <img src={card?.image} alt={card?.title} />
-          <div className="to-bg-black-10 absolute inset-0 h-full w-full bg-gradient-to-tr from-transparent via-transparent to-black/60 " />
-        </CardHeader>
-   
-      <CardBody className="flex-1">
-        <div className="mb-3 flex items-center justify-between">
-          <Typography variant="h5" color="blue-gray" className="font-medium">
-            {card?.title}
-          </Typography>
-          {/* <Typography
-            color="blue-gray"
-            className="flex items-center gap-1.5 font-normal"
-          >
-              <Typography className="font-normal">{card?.publication_date}</Typography>
-          </Typography> */}
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-blue-700 shadow-sm backdrop-blur">
+          <TagIcon className="h-3 w-3" />
+          {card.genre}
+        </span>
 
-          <IconButton
-            size="sm"
-            color="gray"
-            variant="text"
-            className="rounded-full"
-            onClick={() => handleAddBook(card)}
-          >
-            <HeartIcon className="h-6 w-6" />
-          </IconButton>
+        <button
+          type="button"
+          onClick={handleAddBook}
+          aria-label={`Add ${card.title} to wishlist`}
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-red-500 shadow-md backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-white"
+        >
+          <HeartIcon className="h-5 w-5" />
+        </button>
+      </CardHeader>
+
+      <CardBody className="flex flex-1 flex-col p-5">
+        <Typography
+          variant="h6"
+          color="blue-gray"
+          className="line-clamp-2 !font-semibold !leading-snug"
+        >
+          {card.title}
+        </Typography>
+        <p className="mt-1 line-clamp-1 text-sm text-blue-gray-500">
+          by {card.author}
+        </p>
+
+        <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-blue-gray-400">
+          <span className="inline-flex items-center gap-1.5">
+            <CalendarDaysIcon className="h-4 w-4" />
+            {card.publication_date}
+          </span>
         </div>
-        <div className="mb-3 flex items-center justify-between">
-          <Typography color="gray">Author: {card?.author}</Typography>
-
-          <Typography
-            color="blue-gray"
-            className="flex items-center gap-1.5 font-normal"
-          >
-            Genre: {card?.genre}
-          </Typography>
-        </div>
-         <Typography
-            color="blue-gray"
-            className="flex items-center gap-1.5 font-normal"
-          >
-            Publication Date: {card?.publication_date}
-          </Typography>
       </CardBody>
-      <CardFooter className="pt-3">
-        <a className="inline-block">
-          <Link to={`/bookdetail/${card?._id}`}><Button size="sm" variant="text" className="flex items-center gap-2">
-           View Details
-            <ArrowLongRightIcon strokeWidth={2} className="w-4 h-4" />
-          </Button></Link>
 
-          
-          
-        </a>
+      <CardFooter className="p-5 pt-0">
+        <Link
+          to={`/bookdetail/${card._id}`}
+          state={{ data: card }}
+          className="flex w-full items-center justify-between rounded-xl bg-blue-gray-50 px-4 py-2.5 text-sm font-medium text-blue-gray-700 transition-colors duration-200 hover:bg-blue-50 hover:text-blue-700"
+        >
+          View details
+          <ArrowRightIcon className="h-4 w-4" />
+        </Link>
       </CardFooter>
     </Card>
   );

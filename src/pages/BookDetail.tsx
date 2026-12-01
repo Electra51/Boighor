@@ -1,4 +1,13 @@
-import { useState } from 'react';
+import {
+  ArrowLeftIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  PencilSquareIcon,
+  StarIcon,
+  TagIcon,
+  TrashIcon,
+} from '@heroicons/react/24/outline';
+import { HeartIcon } from '@heroicons/react/24/solid';
 import {
   Button,
   Dialog,
@@ -8,28 +17,43 @@ import {
   IconButton,
   Typography,
 } from '@material-tailwind/react';
-import {
-  ArrowLeftIcon,
-  CalendarDaysIcon,
-  PencilSquareIcon,
-  StarIcon,
-  TagIcon,
-  TrashIcon,
-} from '@heroicons/react/24/outline';
-import { HeartIcon } from '@heroicons/react/24/solid';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import BookReview from '../components/ui/BookReview';
 import {
   useDeleteBookMutation,
   useGetBookDetailQuery,
+  useGetRecentBooksQuery,
 } from '../redux/api/apiSlice';
 import { useAppSelector } from '../redux/hook';
 import type { IBook } from '../types/globalTypes';
 
 export default function BookDetail() {
   const { id } = useParams();
-  const { data, isLoading, error } = useGetBookDetailQuery(id as string);
+  const location = useLocation();
+  const { data, isLoading } = useGetBookDetailQuery(id as string);
+
+  const stateBook = (location.state as { data?: IBook } | null)?.data;
+  const queryBook =
+    data && typeof data === 'object' && data.title ? data : undefined;
+
+  // /book/:id returns an empty (often cached/304) body for books that only
+  // exist in /getbooks, so look them up in the recent books list as a fallback.
+  const { data: recentData, isLoading: isRecentLoading } =
+    useGetRecentBooksQuery(undefined, {
+      skip: Boolean(queryBook || stateBook),
+    });
+
+  const recentBook = recentData?.data.find((item) => item._id === id);
+  const book = queryBook ?? stateBook ?? recentBook;
+
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(book?.image) && !imageFailed;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [id]);
 
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const navigate = useNavigate();
@@ -49,7 +73,7 @@ export default function BookDetail() {
     navigate('/allbook');
   };
 
-  if (isLoading) {
+  if (!book && (isLoading || isRecentLoading)) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
         <div className="grid animate-pulse gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
@@ -66,7 +90,7 @@ export default function BookDetail() {
     );
   }
 
-  if (error || !data) {
+  if (!book) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center lg:px-8">
         <Typography
@@ -91,7 +115,7 @@ export default function BookDetail() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+    <div className="mx-auto max-w-7xl py-8">
       <Link
         to="/allbook"
         className="inline-flex items-center gap-2 text-sm font-medium text-blue-gray-500 transition-colors duration-200 hover:text-blue-700"
@@ -103,11 +127,21 @@ export default function BookDetail() {
       <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start xl:gap-14">
         <div className="lg:sticky lg:top-24">
           <div className="relative overflow-hidden rounded-3xl border border-blue-gray-100 bg-white shadow-xl shadow-blue-gray-900/10">
-            <img
-              src={data.image}
-              alt={data.title}
-              className="aspect-[3/4] w-full object-cover"
-            />
+            {showImage ? (
+              <img
+                src={book.image}
+                alt={book.title}
+                onError={() => setImageFailed(true)}
+                className="aspect-[3/4] w-full object-cover"
+              />
+            ) : (
+              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-3 bg-blue-gray-50 px-8 text-center text-blue-gray-300">
+                <BookOpenIcon className="h-10 w-10" />
+                <span className="text-xs font-medium uppercase tracking-[0.15em]">
+                  {book.title}
+                </span>
+              </div>
+            )}
             <IconButton
               size="sm"
               variant="text"
@@ -123,7 +157,7 @@ export default function BookDetail() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
             <TagIcon className="h-4 w-4" />
-            {data.genre}
+            {book.genre}
           </span>
 
           <Typography
@@ -131,13 +165,13 @@ export default function BookDetail() {
             color="blue-gray"
             className="mt-4 !text-3xl !font-semibold !leading-tight sm:!text-4xl"
           >
-            {data.title}
+            {book.title}
           </Typography>
 
           <Typography className="mt-2 text-base text-blue-gray-500">
             by{' '}
             <span className="font-medium text-blue-gray-700">
-              {data.author}
+              {book.author}
             </span>
           </Typography>
 
@@ -151,7 +185,7 @@ export default function BookDetail() {
                   Published
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
-                  {data.publication_date}
+                  {book.publication_date}
                 </dd>
               </div>
             </div>
@@ -165,7 +199,7 @@ export default function BookDetail() {
                   Genre
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
-                  {data.genre}
+                  {book.genre}
                 </dd>
               </div>
             </div>
@@ -179,7 +213,7 @@ export default function BookDetail() {
                   Rating
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
-                  {data.rating ? `${data.rating} / 5` : 'Not rated'}
+                  {book.rating ? `${book.rating} / 5` : 'Not rated'}
                 </dd>
               </div>
             </div>
@@ -194,7 +228,7 @@ export default function BookDetail() {
               About this book
             </Typography>
             <Typography className="mt-2 text-sm leading-relaxed text-blue-gray-600">
-              {data.description}
+              {book.description}
             </Typography>
           </div>
 
@@ -214,7 +248,7 @@ export default function BookDetail() {
                 variant="outlined"
                 color="blue-gray"
                 className="flex items-center gap-2 rounded-full px-6 !font-medium"
-                onClick={() => navigate('/editbook', { state: { data } })}
+                onClick={() => navigate('/editbook', { state: { data: book } })}
               >
                 <PencilSquareIcon className="h-4 w-4" />
                 Edit
@@ -245,7 +279,7 @@ export default function BookDetail() {
                   <DialogBody divider className="text-sm text-blue-gray-600">
                     Are you sure you want to delete{' '}
                     <span className="font-semibold text-blue-gray-900">
-                      {data.title}
+                      {book.title}
                     </span>
                     ? This action cannot be undone.
                   </DialogBody>
@@ -261,7 +295,7 @@ export default function BookDetail() {
                     <Button
                       variant="gradient"
                       color="red"
-                      onClick={() => handleRemoveBook(data)}
+                      onClick={() => handleRemoveBook(book)}
                       className="flex items-center gap-2"
                     >
                       <TrashIcon className="h-4 w-4" />
@@ -275,7 +309,7 @@ export default function BookDetail() {
         </div>
       </div>
 
-      <section className="mt-16 rounded-3xl border border-blue-gray-100 bg-white p-6 shadow-sm sm:p-8">
+      <section className="mt-16 rounded-3xl bg-white shadow-sm">
         <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
           Reader reviews
         </span>

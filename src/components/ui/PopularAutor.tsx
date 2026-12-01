@@ -1,4 +1,3 @@
-import { SparklesIcon } from '@heroicons/react/24/outline';
 import { Avatar, Typography } from '@material-tailwind/react';
 import type { Settings } from 'react-slick';
 import Slider from 'react-slick';
@@ -66,10 +65,6 @@ export default function PopularAutor() {
       className="popular-authors mx-auto max-w-7xl"
     >
       <div className="mb-8 max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
-          <SparklesIcon className="h-4 w-4" />
-          Author spotlight
-        </span>
         <Typography
           variant="h2"
           color="blue-gray"
