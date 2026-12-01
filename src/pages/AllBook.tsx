@@ -13,8 +13,8 @@ import { useAppSelector } from '../redux/hook';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-empty-pattern
 export default function AllBook({}) {
 
-  const [allItem, setAllItem] = useState([]);
-  const [filterData, seFilterData] = useState([]);
+  const [allItem, setAllItem] = useState<IBook[]>([]);
+  const [filterData, seFilterData] = useState<IBook[]>([]);
    const [query, setQuery] = useState('');
   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unused-vars
   const { data, isLoading, error } = useGetBooksQuery(undefined);
@@ -38,9 +38,9 @@ const { user } = useAppSelector((state) => state.user);
 
   useEffect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
-     setAllItem(data?.data);
+     setAllItem(data?.data ?? []);
      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-     seFilterData(data?.data);
+     seFilterData(data?.data ?? []);
     console.log('seFilterData ',filterData);
     
    

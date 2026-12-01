@@ -1,4 +1,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import type {
+  IAddBookPayload,
+  IApiResponse,
+  IBook,
+  ICommentArgs,
+  ICommentResponse,
+  IDeleteBookArgs,
+  IRegisterPayload,
+} from '../../types/globalTypes';
 
 export const api = createApi({
   reducerPath: 'api',
@@ -7,74 +16,67 @@ export const api = createApi({
   }),
   tagTypes: ['comments'],
   endpoints: (builder) => ({
-    getBooks: builder.query({
+    getBooks: builder.query<IApiResponse<IBook[]>, void>({
       query: () => '/books',
     }),
-    getBookDetail: builder.query({
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+    getBookDetail: builder.query<IBook, string>({
       query: (id) => `/book/${id}`,
       providesTags: ['comments'],
     }),
-    postAddBook: builder.mutation({
+    postAddBook: builder.mutation<IBook, IAddBookPayload>({
       query: (data) => ({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         url: '/addbooks',
         method: 'POST',
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
         body: data,
       }),
     }),
 
-    getRecentBooks: builder.query({
+    getRecentBooks: builder.query<IApiResponse<IBook[]>, void>({
       query: () => '/getbooks',
     }),
 
-    postWishList: builder.mutation({
+    postWishList: builder.mutation<IBook, IBook>({
       query: (data) => ({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         url: '/addwishlist',
         method: 'POST',
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
         body: data,
       }),
     }),
 
-    getWishlist: builder.query({
+    getWishlist: builder.query<IApiResponse<IBook[]>, void>({
       query: () => '/wishlists',
     }),
 
-    deleteBook: builder.mutation({
+    deleteBook: builder.mutation<IBook, IDeleteBookArgs>({
       query: ({ id, data }) => ({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         url: `/book/${id}`,
         method: 'Delete',
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
         body: data,
       }),
     }),
 
-    postComment: builder.mutation({
+    postComment: builder.mutation<IBook, ICommentArgs>({
       query: ({ id, data }) => ({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         url: `/comment/${id}`,
         method: 'POST',
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
         body: data,
       }),
       invalidatesTags: ['comments'],
     }),
-    getBookReview: builder.query({
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
+    getBookReview: builder.query<ICommentResponse, string>({
       query: (id) => `/comment/${id}`,
       providesTags: ['comments'],
     }),
 
-    register: builder.mutation({
+    register: builder.mutation<void, IRegisterPayload>({
       query: (data) => ({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         url: `/user`,
         method: 'POST',
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
         body: data,
       }),
     }),

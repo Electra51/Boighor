@@ -1,19 +1,19 @@
-import { onAuthStateChanged } from "firebase/auth";
-import MainLayout from "./layouts/MainLayout"
-import { useAppDispatch, useAppSelector } from "./redux/hook";
-import { setLoading, setUser } from "./redux/feature/user/userSlice";
-import { auth } from "./lib/firebase";
-import { useEffect } from "react";
-import { Toaster } from "react-hot-toast";
- import "slick-carousel/slick/slick.css";
- import "slick-carousel/slick/slick-theme.css";
+import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect } from 'react';
+import { Toaster } from 'react-hot-toast';
+import 'slick-carousel/slick/slick-theme.css';
+import 'slick-carousel/slick/slick.css';
+import MainLayout from './layouts/MainLayout';
+import { auth } from './lib/firebase';
+import { setLoading, setUser } from './redux/feature/user/userSlice';
+import { useAppDispatch, useAppSelector } from './redux/hook';
 
 function App() {
-   const dispatch = useAppDispatch();
-const{isLoading}=useAppSelector((state)=>state.user)
-console.log(isLoading)
- // eslint-disable-next-line @typescript-eslint/no-unsafe-call
- useEffect(() => {
+  const dispatch = useAppDispatch();
+  const { isLoading } = useAppSelector((state) => state.user);
+  console.log(isLoading);
+
+  useEffect(() => {
     dispatch(setLoading(true));
 
     onAuthStateChanged(auth, (user) => {
@@ -27,10 +27,10 @@ console.log(isLoading)
   }, [dispatch]);
   return (
     <div className="max-w-6xl mx-auto">
-      <Toaster/>
-      <MainLayout/>
+      <Toaster />
+      <MainLayout />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

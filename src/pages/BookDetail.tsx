@@ -25,7 +25,7 @@ import { useAppSelector } from '../redux/hook';
 export default function BookDetail() {
   const { id } = useParams();
   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unused-vars
-  const { data, isLoading, error } = useGetBookDetailQuery(id);
+  const { data, isLoading, error } = useGetBookDetailQuery(id as string);
   console.log(isLoading)
    console.log(error)
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
@@ -40,8 +40,8 @@ export default function BookDetail() {
   const handleRemoveBook = (data: IBook) => {
     const options = {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      id: id,
-      data: data,
+      id: id as string,
+      data: data!,
 
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
     };
@@ -127,7 +127,7 @@ export default function BookDetail() {
                 variant="gradient"
                 color="green"
                 // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument
-                onClick={() => handleRemoveBook(data)}
+                onClick={() => handleRemoveBook(data!)}
               >
                 <span>Confirm</span>
               </Button>
