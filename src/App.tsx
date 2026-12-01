@@ -30,7 +30,7 @@ function App() {
       {isAuthPage ? (
         <Outlet />
       ) : (
-        <div className="mx-auto max-w-6xl">
+        <div>
           <MainLayout />
         </div>
       )}

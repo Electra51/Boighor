@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRightOnRectangleIcon,
   Bars3Icon,
@@ -6,7 +5,12 @@ import {
   PlusIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import { Button, IconButton, Navbar as MTNavbar } from '@material-tailwind/react';
+import {
+  Button,
+  IconButton,
+  Navbar as MTNavbar,
+} from '@material-tailwind/react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import navLogo from '../assets/images/navlogo.png.png';
 import { logoutUser } from '../redux/feature/user/userSlice';
@@ -85,7 +89,7 @@ export default function Navbar() {
       blurred={false}
       className="sticky top-0 z-50 h-max border-b border-blue-gray-100/80 bg-white/80 px-4 py-3 text-blue-gray-700 backdrop-blur-md lg:px-8"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
         <Link
           to="/"
           aria-label="Boighor home"
@@ -94,10 +98,7 @@ export default function Navbar() {
           <img src={navLogo} alt="Boighor" className="h-12 w-auto" />
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-8 lg:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => {
             const isActive = pathname === link.to;
 

@@ -40,14 +40,14 @@ console.log(user)
     // console.log(book);
   };
   return (
-    <Card className="w-full max-w-[26rem] shadow-lg">
-     
+    <Card className="flex h-full w-full max-w-[26rem] flex-col overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+
         <CardHeader floated={false} color="blue-gray">
-          <img src={card?.image} alt="ui/ux review check" />
+          <img src={card?.image} alt={card?.title} />
           <div className="to-bg-black-10 absolute inset-0 h-full w-full bg-gradient-to-tr from-transparent via-transparent to-black/60 " />
         </CardHeader>
    
-      <CardBody>
+      <CardBody className="flex-1">
         <div className="mb-3 flex items-center justify-between">
           <Typography variant="h5" color="blue-gray" className="font-medium">
             {card?.title}

@@ -25,7 +25,7 @@ export default function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-blue-gray-50">
       <div className="mx-auto flex min-h-screen w-full max-w-7xl">
         <section className="relative hidden overflow-hidden lg:flex lg:w-1/2">
           <img
@@ -33,7 +33,7 @@ export default function AuthLayout({
             alt="A stack of books in a library"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-950/95 via-blue-950/90 to-indigo-950/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-gray-900/95 via-blue-900/90 to-indigo-900/90" />
           <div className="relative z-10 flex w-full flex-col justify-between p-10 text-white xl:p-14">
             <Link to="/" className="inline-flex w-fit items-center gap-3">
               <span className="rounded-2xl bg-white p-2 shadow-lg shadow-black/20">
