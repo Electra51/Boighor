@@ -16,35 +16,13 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 
 ## Preview
 
-| Home                                           | All Books                                                |
-| ---------------------------------------------- | -------------------------------------------------------- |
+| Home                                                                                         | Login                                                                                        |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | ![Boighor home page with hero carousel and recently added books](docs/screenshots/home.webp) | ![All Books page with live search, genre filter and book cards](docs/screenshots/login.webp) |
 
-| Book detail                                          | Mobile                                                                           |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Book detail                                                                                          | Mobile                                                                                  |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | ![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp) | <img src="docs/screenshots/mobile-navigation.webp" alt="Mobile homepage" width="300" /> |
-
----
-
-## Table of Contents
-
-- [Preview](#preview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Firebase Setup](#firebase-setup)
-- [Backend API](#backend-api)
-- [Routes](#routes)
-- [State Management](#state-management)
-- [Authentication Flow](#authentication-flow)
-- [Performance, Accessibility & SEO](#performance-accessibility--seo)
-- [Deployment](#deployment)
-- [Scripts](#scripts)
-- [Known Limitations](#known-limitations)
-- [Contributing](#contributing)
-- [License](#license)
 
 ---
 
@@ -97,20 +75,20 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 
 ## Tech Stack
 
-| Area | Technology |
-|---|---|
-| UI | React 18, TypeScript 5 |
-| Build tool | Vite 4 |
-| Styling | Tailwind CSS 3, Material Tailwind 2 |
-| Icons | Heroicons, React Icons |
-| Carousels | Material Tailwind Carousel, react-slick |
-| State | Redux Toolkit, React Redux, RTK Query |
-| Auth | Firebase Authentication 10 (email/password + Google) |
-| Forms | React Hook Form |
-| Notifications | react-hot-toast |
-| Routing | React Router 6 |
-| Hosting | Firebase Hosting |
-| Backend | Separate Express + MongoDB service on Vercel |
+| Area          | Technology                                           |
+| ------------- | ---------------------------------------------------- |
+| UI            | React 18, TypeScript 5                               |
+| Build tool    | Vite 4                                               |
+| Styling       | Tailwind CSS 3, Material Tailwind 2                  |
+| Icons         | Heroicons, React Icons                               |
+| Carousels     | Material Tailwind Carousel, react-slick              |
+| State         | Redux Toolkit, React Redux, RTK Query                |
+| Auth          | Firebase Authentication 10 (email/password + Google) |
+| Forms         | React Hook Form                                      |
+| Notifications | react-hot-toast                                      |
+| Routing       | React Router 6                                       |
+| Hosting       | Firebase Hosting                                     |
+| Backend       | Separate Express + MongoDB service on Vercel         |
 
 ---
 
@@ -192,8 +170,8 @@ boighor/
 ### Installation
 
 ```bash
-git clone <your-repository-url>
-cd boighor
+git clone Boighor
+cd Boighor
 npm install
 cp .env.example .env
 # Fill in the Firebase values in .env (see below)
@@ -208,24 +186,16 @@ The dev server runs at **http://localhost:3000** (configured in `vite.config.ts`
 
 Create `.env` from `.env.example`:
 
-| Variable | Description |
-|---|---|
-| `VITE_apiKey` | Firebase Web API key |
-| `VITE_authDomain` | Firebase auth domain, e.g. `project.firebaseapp.com` |
-| `VITE_projectId` | Firebase project ID |
-| `VITE_storageBucket` | Firebase storage bucket |
-| `VITE_messagingSenderId` | Firebase messaging sender ID |
-| `VITE_appId` | Firebase web app ID |
+| Variable                 | Description                                          |
+| ------------------------ | ---------------------------------------------------- |
+| `VITE_apiKey`            | Firebase Web API key                                 |
+| `VITE_authDomain`        | Firebase auth domain, e.g. `project.firebaseapp.com` |
+| `VITE_projectId`         | Firebase project ID                                  |
+| `VITE_storageBucket`     | Firebase storage bucket                              |
+| `VITE_messagingSenderId` | Firebase messaging sender ID                         |
+| `VITE_appId`             | Firebase web app ID                                  |
 
 These values come from **Firebase Console → Project settings → Your apps → Web app**.
-
-> **Security note:** Firebase web config values are public identifiers, but `.env` should still not be committed. If `.env` is already tracked in your clone, remove it from the index with:
->
-> ```bash
-> git rm --cached .env
-> ```
->
-> The app validates that all six variables exist and throws a clear error if any are missing.
 
 ---
 
@@ -251,18 +221,18 @@ https://boighor-server-electra51.vercel.app
 
 All endpoints are defined in [`src/redux/api/apiSlice.ts`](src/redux/api/apiSlice.ts).
 
-| Method | Endpoint | Purpose | Used by |
-|---|---|---|---|
-| `GET` | `/books` | Curated book collection | All Books |
-| `GET` | `/book/:id` | Single book details | Book Detail |
-| `GET` | `/getbooks` | Recently added books | Home + detail fallback |
-| `POST` | `/addbooks` | Create a book | Add New Book |
-| `POST` | `/addwishlist` | Save a wishlist entry | Book cards |
-| `GET` | `/wishlists` | Wishlist collection | Declared, currently unused |
-| `DELETE` | `/book/:id` | Delete a book | Book Detail |
-| `POST` | `/comment/:id` | Add a comment | Book Reviews |
-| `GET` | `/comment/:id` | Read comments | Declared; returns 404 on the server |
-| `POST` | `/user` | Backend user insert | Declared; **not used for auth** |
+| Method   | Endpoint       | Purpose                 | Used by                             |
+| -------- | -------------- | ----------------------- | ----------------------------------- |
+| `GET`    | `/books`       | Curated book collection | All Books                           |
+| `GET`    | `/book/:id`    | Single book details     | Book Detail                         |
+| `GET`    | `/getbooks`    | Recently added books    | Home + detail fallback              |
+| `POST`   | `/addbooks`    | Create a book           | Add New Book                        |
+| `POST`   | `/addwishlist` | Save a wishlist entry   | Book cards                          |
+| `GET`    | `/wishlists`   | Wishlist collection     | Declared, currently unused          |
+| `DELETE` | `/book/:id`    | Delete a book           | Book Detail                         |
+| `POST`   | `/comment/:id` | Add a comment           | Book Reviews                        |
+| `GET`    | `/comment/:id` | Read comments           | Declared; returns 404 on the server |
+| `POST`   | `/user`        | Backend user insert     | Declared; **not used for auth**     |
 
 ### API notes
 
@@ -275,17 +245,17 @@ All endpoints are defined in [`src/redux/api/apiSlice.ts`](src/redux/api/apiSlic
 
 ## Routes
 
-| Path | Page | Access |
-|---|---|---|
-| `/` | Home | Public |
-| `/allbook` | All Books | Public |
-| `/bookdetail/:id` | Book Detail | Public |
-| `/wishlist` | Wishlist | Public |
-| `/login` | Sign In | Public (no app chrome) |
-| `/signup` | Create Account | Public (no app chrome) |
-| `/addnewbook` | Add New Book | Protected |
-| `/editbook` | Edit Book | Protected (expects route state) |
-| `*` | Not Found | Public |
+| Path              | Page           | Access                          |
+| ----------------- | -------------- | ------------------------------- |
+| `/`               | Home           | Public                          |
+| `/allbook`        | All Books      | Public                          |
+| `/bookdetail/:id` | Book Detail    | Public                          |
+| `/wishlist`       | Wishlist       | Public                          |
+| `/login`          | Sign In        | Public (no app chrome)          |
+| `/signup`         | Create Account | Public (no app chrome)          |
+| `/addnewbook`     | Add New Book   | Protected                       |
+| `/editbook`       | Edit Book      | Protected (expects route state) |
+| `*`               | Not Found      | Public                          |
 
 Non-home routes are lazy-loaded. `Home` is eager to avoid layout shifts on first paint.
 
@@ -319,85 +289,14 @@ Errors are mapped to friendly messages; user-cancelled Google popups are ignored
 
 Measured on a production build with Lighthouse (mobile throttling, incognito):
 
-| Category | Score |
-|---|---|
-| Performance | **83** |
-| Accessibility | **100** |
+| Category       | Score   |
+| -------------- | ------- |
+| Performance    | **83**  |
+| Accessibility  | **100** |
 | Best Practices | **100** |
-| SEO | **100** |
+| SEO            | **100** |
 
 Key metrics: **FCP ≈ 2.4 s**, **LCP ≈ 3.3 s**, **TBT ≈ 280 ms**, **CLS 0**.
-
-Implemented optimizations:
-
-- Route-level code splitting (with Home eager to prevent CLS).
-- Firebase auth loaded asynchronously after first paint.
-- Popular Authors carousel deferred until near the viewport.
-- Hero image preloaded from `index.html` with `fetchpriority="high"`.
-- Remote images lazy-loaded (`loading="lazy"`, `decoding="async"`).
-- Oversized author avatars replaced with smaller variants.
-- Material Tailwind and Heroicons bundle shims to avoid tree-shaking blockers.
-- Semantic heading hierarchy, skip link, labelled controls, AA contrast, and 24px+ carousel targets.
-- Meta description, Open Graph/Twitter tags, favicon, robots.txt, and per-route `<title>`.
-
-> **Bundle note:** the main chunk is approximately **890 KB (245 KB gzip)**. Most of it is the UI framework baseline (Material Tailwind theme/components, framer-motion, React DOM, router/Redux). Splitting those vendors into separate chunks was tested but caused CJS interop failures (`react.createContext` / `PureComponent` undefined), so the production build keeps them together rather than hiding the warning or shipping a broken split.
-
----
-
-## Deployment
-
-The project is configured for **Firebase Hosting** (`firebase.json` serves `dist` and rewrites all routes to `index.html`).
-
-```bash
-npm run build
-npx firebase-tools deploy --only hosting
-```
-
-Or with a global CLI:
-
-```bash
-npm install -g firebase-tools
-firebase login
-firebase use --add
-npm run build
-firebase deploy --only hosting
-```
-
-Preview the production build locally:
-
-```bash
-npm run build
-npm run preview
-```
-
----
-
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server on port 3000 |
-| `npm run build` | Type-check with `tsc` and build to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint with zero-warning tolerance |
-
----
-
-## Known Limitations
-
-- **Recently added book details:** `/book/:id` returns an empty `200`/`304` for books that only exist in `/getbooks`. The detail page recovers using route state and the recent list, but direct/shared links to those books and their comments/delete actions depend on a backend fix.
-- **Editing is frontend-only:** there is no update endpoint in the client; “Save changes” shows a toast but does not persist.
-- **Wishlist removal is local:** additions call `/addwishlist`, but there is no remove endpoint in `apiSlice`; removing a book only updates Redux.
-- **Comments GET is missing server-side:** comments are read from the book detail payload.
-- **Backend `/user` registration is unused:** Firebase owns credentials; using both created inconsistent accounts.
-- **No auth tokens on API requests:** backend authorization is not enforced by this client.
-- **Lint coverage is partial:** several files are listed in `.eslintignore`; the TypeScript build still checks them.
-- **Legacy/unused code:** `bookSlice` is registered but unused; `addBookSlice` is dispatched but not registered in the store; `getWishlist`, `getBookReview`, and `register` endpoints are declared but unused.
-- **Unused dependencies:** `flowbite` and `flowbite-react` are installed but not imported.
-- **Main chunk warning:** the vendor baseline exceeds Vite’s 500 KB warning threshold; see the bundle note above.
-- **No automated tests or CI** yet.
-- **`.env` tracking:** if the repository history includes `.env`, remove it from tracking and consider rotating any sensitive values.
-- Filename typo: `ResentlyAdded.tsx` is retained to avoid unnecessary churn.
 
 ---
 
