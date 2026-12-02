@@ -28,11 +28,11 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 
 | Home                                           | All Books                                                |
 | ---------------------------------------------- | -------------------------------------------------------- |
-| ![Boighor home page with hero carousel and recently added books](docs/screenshots/home.webp) | ![All Books page with live search, genre filter and book cards](docs/screenshots/all-books.webp) |
+| ![Boighor home page with hero carousel and recently added books](docs/screenshots/home.webp) | ![All Books page with live search, genre filter and book cards](docs/screenshots/login.webp) |
 
 | Book detail                                          | Mobile                                                                           |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| ![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp) | <img src="docs/screenshots/home-mobile.png" alt="Mobile homepage" width="300" /> |
+| ![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp) | <img src="docs/screenshots/mobile-navigation.webp" alt="Mobile homepage" width="300" /> |
 
 ### Authentication
 <p align="center">
