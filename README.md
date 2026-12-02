@@ -25,6 +25,15 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 ### Book Details
 ![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp)
 
+
+| Home                                           | All Books                                                |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| ![Boighor home page with hero carousel and recently added books](docs/screenshots/home.webp) | ![All Books page with live search, genre filter and book cards](docs/screenshots/all-books.webp) |
+
+| Book detail                                          | Mobile                                                                           |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| ![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp) | <img src="docs/screenshots/home-mobile.png" alt="Mobile homepage" width="300" /> |
+
 ### Authentication
 <p align="center">
   <img
