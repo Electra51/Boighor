@@ -1,4 +1,5 @@
-import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import MagnifyingGlassIcon from '@heroicons/react/24/outline/MagnifyingGlassIcon';
+import XMarkIcon from '@heroicons/react/24/outline/XMarkIcon';
 import {
   Button,
   Input,
@@ -8,11 +9,14 @@ import {
 } from '@material-tailwind/react';
 import { useMemo, useState } from 'react';
 import SingleCard from '../components/ui/SingleCard';
+import { usePageTitle } from '../lib/usePageTitle';
 import { useGetBooksQuery } from '../redux/api/apiSlice';
 
 const SKELETON_ITEMS = Array.from({ length: 8 }, (_, index) => index);
 
 export default function AllBook() {
+  usePageTitle('All Books');
+
   const { data, isLoading, isError, refetch } = useGetBooksQuery(undefined);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('all');
@@ -69,7 +73,7 @@ export default function AllBook() {
           >
             All books
           </Typography>
-          <Typography className="mt-1 text-sm text-blue-gray-500">
+          <Typography className="mt-1 text-sm text-blue-gray-600">
             Browse the full Boighor collection and find your next favourite
             read.
           </Typography>
@@ -102,7 +106,7 @@ export default function AllBook() {
       </div>
 
       {!isLoading && !isError && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-blue-gray-500">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-blue-gray-600">
           <p>
             Showing{' '}
             <span className="font-semibold text-blue-gray-900">
@@ -164,7 +168,7 @@ export default function AllBook() {
           <p className="text-base font-semibold text-blue-gray-900">
             {hasActiveFilters ? 'No books match your search' : 'No books yet'}
           </p>
-          <p className="mt-1 text-sm text-blue-gray-500">
+          <p className="mt-1 text-sm text-blue-gray-600">
             {hasActiveFilters
               ? 'Try a different keyword or genre.'
               : 'New titles will appear here soon.'}

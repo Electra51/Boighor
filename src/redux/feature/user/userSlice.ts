@@ -1,13 +1,4 @@
 import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { FirebaseError } from 'firebase/app';
-import {
-  GoogleAuthProvider,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-} from 'firebase/auth';
-import { auth } from '../../../lib/firebase';
 
 interface IUserState {
   user: {
@@ -52,10 +43,21 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   'auth/operation-not-allowed': 'This sign-in method is not enabled.',
 };
 
+const getFirebaseErrorCode = (error: unknown): string | null => {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'string' ? code : null;
+  }
+
+  return null;
+};
+
 const getAuthErrorMessage = (error: unknown): string => {
-  if (error instanceof FirebaseError) {
+  const code = getFirebaseErrorCode(error);
+
+  if (code) {
     return (
-      AUTH_ERROR_MESSAGES[error.code] ??
+      AUTH_ERROR_MESSAGES[code] ??
       'Something went wrong. Please try again.'
     );
   }
@@ -63,11 +65,22 @@ const getAuthErrorMessage = (error: unknown): string => {
   return 'Something went wrong. Please try again.';
 };
 
-const isPopupCancelledError = (error: unknown): boolean =>
-  error instanceof FirebaseError &&
-  ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(
-    error.code
+const isPopupCancelledError = (error: unknown): boolean => {
+  const code = getFirebaseErrorCode(error);
+  return (
+    code === 'auth/popup-closed-by-user' ||
+    code === 'auth/cancelled-popup-request'
   );
+};
+
+const loadAuth = async () => {
+  const [authModule, firebaseAuth] = await Promise.all([
+    import('../../../lib/firebase'),
+    import('firebase/auth'),
+  ]);
+
+  return { auth: authModule.auth, ...firebaseAuth };
+};
 
 export const createUser = createAsyncThunk<
   string | null,
@@ -75,6 +88,7 @@ export const createUser = createAsyncThunk<
   { rejectValue: AuthErrorPayload }
 >('user/createUser', async ({ email, password }, { rejectWithValue }) => {
   try {
+    const { auth, createUserWithEmailAndPassword } = await loadAuth();
     const data = await createUserWithEmailAndPassword(auth, email, password);
 
     return data.user.email;
@@ -89,6 +103,7 @@ export const loginUser = createAsyncThunk<
   { rejectValue: AuthErrorPayload }
 >('user/loginUser', async ({ email, password }, { rejectWithValue }) => {
   try {
+    const { auth, signInWithEmailAndPassword } = await loadAuth();
     const data = await signInWithEmailAndPassword(auth, email, password);
 
     return data.user.email;
@@ -103,6 +118,7 @@ export const googleLogin = createAsyncThunk<
   { rejectValue: AuthErrorPayload }
 >('user/googleLogin', async (_, { rejectWithValue }) => {
   try {
+    const { auth, GoogleAuthProvider, signInWithPopup } = await loadAuth();
     const googleProvider = new GoogleAuthProvider();
     const data = await signInWithPopup(auth, googleProvider);
 
@@ -122,6 +138,7 @@ export const logoutUser = createAsyncThunk<
   { rejectValue: AuthErrorPayload }
 >('user/logoutUser', async (_, { rejectWithValue }) => {
   try {
+    const { auth, signOut } = await loadAuth();
     await signOut(auth);
 
     return null;

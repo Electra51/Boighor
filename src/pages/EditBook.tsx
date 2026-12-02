@@ -7,19 +7,18 @@ import {
   Textarea,
   Typography,
 } from '@material-tailwind/react';
-import {
-  BanknotesIcon,
-  BookOpenIcon,
-  CalendarDaysIcon,
-  CheckIcon,
-  PencilSquareIcon,
-  PhotoIcon,
-  TagIcon,
-  UserIcon,
-} from '@heroicons/react/24/outline';
+import BanknotesIcon from '@heroicons/react/24/outline/BanknotesIcon';
+import BookOpenIcon from '@heroicons/react/24/outline/BookOpenIcon';
+import CalendarDaysIcon from '@heroicons/react/24/outline/CalendarDaysIcon';
+import CheckIcon from '@heroicons/react/24/outline/CheckIcon';
+import PencilSquareIcon from '@heroicons/react/24/outline/PencilSquareIcon';
+import PhotoIcon from '@heroicons/react/24/outline/PhotoIcon';
+import TagIcon from '@heroicons/react/24/outline/TagIcon';
+import UserIcon from '@heroicons/react/24/outline/UserIcon';
 import toast from 'react-hot-toast';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BookPreviewCard from '../components/ui/BookPreviewCard';
+import { usePageTitle } from '../lib/usePageTitle';
 import type { IBook } from '../types/globalTypes';
 
 interface IEditBookLocationState {
@@ -40,6 +39,8 @@ export default function EditBook() {
   const [publication_date, setPublicationDate] = useState(
     book?.publication_date ?? ''
   );
+
+  usePageTitle(book ? `Edit ${book.title}` : 'Edit Book');
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -67,7 +68,7 @@ export default function EditBook() {
         >
           No book selected
         </Typography>
-        <Typography className="mt-2 text-sm text-blue-gray-500">
+        <Typography className="mt-2 text-sm text-blue-gray-600">
           Open a book from the library to edit its details.
         </Typography>
         <Button
@@ -97,7 +98,7 @@ export default function EditBook() {
         >
           Edit book
         </Typography>
-        <Typography className="mt-1 text-sm text-blue-gray-500">
+        <Typography className="mt-1 text-sm text-blue-gray-600">
           Update the information for{' '}
           <span className="font-medium text-blue-gray-700">{book.title}</span>.
         </Typography>
@@ -199,7 +200,7 @@ export default function EditBook() {
         </Card>
 
         <div className="lg:sticky lg:top-24">
-          <div className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-blue-gray-400">
+          <div className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-blue-gray-600">
             Live preview
           </div>
           <BookPreviewCard

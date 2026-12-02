@@ -1,13 +1,11 @@
-import {
-  ArrowLeftIcon,
-  BookOpenIcon,
-  CalendarDaysIcon,
-  PencilSquareIcon,
-  StarIcon,
-  TagIcon,
-  TrashIcon,
-} from '@heroicons/react/24/outline';
-import { HeartIcon } from '@heroicons/react/24/solid';
+import ArrowLeftIcon from '@heroicons/react/24/outline/ArrowLeftIcon';
+import BookOpenIcon from '@heroicons/react/24/outline/BookOpenIcon';
+import CalendarDaysIcon from '@heroicons/react/24/outline/CalendarDaysIcon';
+import PencilSquareIcon from '@heroicons/react/24/outline/PencilSquareIcon';
+import StarIcon from '@heroicons/react/24/outline/StarIcon';
+import TagIcon from '@heroicons/react/24/outline/TagIcon';
+import TrashIcon from '@heroicons/react/24/outline/TrashIcon';
+import HeartIcon from '@heroicons/react/24/solid/HeartIcon';
 import {
   Button,
   Dialog,
@@ -21,6 +19,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import BookReview from '../components/ui/BookReview';
+import { usePageTitle } from '../lib/usePageTitle';
 import {
   useDeleteBookMutation,
   useGetBookDetailQuery,
@@ -54,6 +53,8 @@ export default function BookDetail() {
   useEffect(() => {
     setImageFailed(false);
   }, [id]);
+
+  usePageTitle(book?.title?.trim());
 
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const navigate = useNavigate();
@@ -100,7 +101,7 @@ export default function BookDetail() {
         >
           We couldn&apos;t load this book
         </Typography>
-        <Typography className="mt-2 text-sm text-blue-gray-500">
+        <Typography className="mt-2 text-sm text-blue-gray-600">
           It may have been removed, or the link is incorrect.
         </Typography>
         <Link
@@ -118,7 +119,7 @@ export default function BookDetail() {
     <div className="mx-auto max-w-7xl py-8">
       <Link
         to="/allbook"
-        className="inline-flex items-center gap-2 text-sm font-medium text-blue-gray-500 transition-colors duration-200 hover:text-blue-700"
+        className="inline-flex items-center gap-2 text-sm font-medium text-blue-gray-600 transition-colors duration-200 hover:text-blue-700"
       >
         <ArrowLeftIcon className="h-4 w-4" />
         Back to all books
@@ -131,11 +132,13 @@ export default function BookDetail() {
               <img
                 src={book.image}
                 alt={book.title}
+                loading="eager"
+                decoding="async"
                 onError={() => setImageFailed(true)}
                 className="aspect-[3/4] w-full object-cover"
               />
             ) : (
-              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-3 bg-blue-gray-50 px-8 text-center text-blue-gray-300">
+              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-3 bg-blue-gray-50 px-8 text-center text-blue-gray-600">
                 <BookOpenIcon className="h-10 w-10" />
                 <span className="text-xs font-medium uppercase tracking-[0.15em]">
                   {book.title}
@@ -168,7 +171,7 @@ export default function BookDetail() {
             {book.title}
           </Typography>
 
-          <Typography className="mt-2 text-base text-blue-gray-500">
+          <Typography className="mt-2 text-base text-blue-gray-600">
             by{' '}
             <span className="font-medium text-blue-gray-700">
               {book.author}
@@ -181,7 +184,7 @@ export default function BookDetail() {
                 <CalendarDaysIcon className="h-4 w-4" />
               </span>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-600">
                   Published
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
@@ -195,7 +198,7 @@ export default function BookDetail() {
                 <TagIcon className="h-4 w-4" />
               </span>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-600">
                   Genre
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
@@ -209,7 +212,7 @@ export default function BookDetail() {
                 <StarIcon className="h-4 w-4" />
               </span>
               <div>
-                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-600">
                   Rating
                 </dt>
                 <dd className="text-sm font-medium text-blue-gray-900">
@@ -221,9 +224,9 @@ export default function BookDetail() {
 
           <div className="mt-6 rounded-2xl border border-blue-gray-100 bg-white p-6 shadow-sm">
             <Typography
-              variant="h5"
+              variant="h2"
               color="blue-gray"
-              className="!font-semibold"
+              className="!text-xl !font-semibold"
             >
               About this book
             </Typography>

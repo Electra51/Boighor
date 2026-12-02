@@ -1,8 +1,6 @@
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  BookOpenIcon,
-} from '@heroicons/react/24/outline';
+import ArrowLeftIcon from '@heroicons/react/24/outline/ArrowLeftIcon';
+import ArrowRightIcon from '@heroicons/react/24/outline/ArrowRightIcon';
+import BookOpenIcon from '@heroicons/react/24/outline/BookOpenIcon';
 import { Carousel, Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
 import img1 from '../../assets/images/1.jpg';
@@ -52,6 +50,7 @@ export default function Banner() {
       aria-label="Featured books"
       className="py-4 mt-5 mx-auto max-w-7xl"
     >
+      <h1 className="sr-only">Boighor — Discover your next favourite book</h1>
       <Carousel
         autoplay
         loop
@@ -87,17 +86,22 @@ export default function Banner() {
                 aria-label={`Go to slide ${index + 1}`}
                 aria-current={activeIndex === index}
                 onClick={() => setActiveIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeIndex === index
-                    ? 'w-8 bg-white'
-                    : 'w-2.5 bg-white/40 hover:bg-white/70'
-                }`}
-              />
+                className="grid h-7 w-7 place-items-center rounded-full"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    activeIndex === index
+                      ? 'w-6 bg-white'
+                      : 'w-2 bg-white/50 hover:bg-white/80'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => (
           <article
             key={slide.title}
             className="relative h-[460px] w-full sm:h-[500px] lg:h-[560px]"
@@ -105,6 +109,9 @@ export default function Banner() {
             <img
               src={slide.image}
               alt={slide.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              {...(index === 0 ? { fetchpriority: 'high' } : {})}
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-blue-gray-900/95 via-blue-gray-900/70 to-blue-gray-800/20" />
@@ -113,7 +120,7 @@ export default function Banner() {
             <div className="absolute inset-0 z-10 flex items-center px-6 sm:px-10 lg:px-20">
               <div className="max-w-xl text-white">
                 <Typography
-                  variant="h1"
+                  variant="h2"
                   className="mt-5 !text-3xl !font-semibold !leading-tight text-white sm:!text-4xl lg:!text-5xl"
                 >
                   {slide.title}
