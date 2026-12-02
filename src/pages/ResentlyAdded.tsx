@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import ArrowRightIcon from '@heroicons/react/24/outline/ArrowRightIcon';
 import { Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
 import SingleCard from '../components/ui/SingleCard';
@@ -21,7 +21,7 @@ export default function ResentlyAdded() {
           >
             Recently added
           </Typography>
-          <Typography className="mt-1 text-sm text-blue-gray-500">
+          <Typography className="mt-1 text-sm text-blue-gray-600">
             The newest titles to land in our collection.
           </Typography>
         </div>
@@ -65,7 +65,7 @@ export default function ResentlyAdded() {
           <p className="text-sm font-medium text-blue-gray-700">
             No books have been added yet.
           </p>
-          <p className="mt-1 text-sm text-blue-gray-500">
+          <p className="mt-1 text-sm text-blue-gray-600">
             Check back soon for new arrivals.
           </p>
         </div>

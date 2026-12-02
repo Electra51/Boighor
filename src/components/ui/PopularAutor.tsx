@@ -1,6 +1,8 @@
 import { Avatar, Typography } from '@material-tailwind/react';
 import type { Settings } from 'react-slick';
 import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import './popular.css';
 
 interface IAuthor {
@@ -25,12 +27,12 @@ const authors: IAuthor[] = [
   {
     name: 'Robert Venditti',
     role: 'Comic writer',
-    image: 'https://images.gr-assets.com/authors/1322512624p8/105630.jpg',
+    image: 'https://images.gr-assets.com/authors/1322512624p4/105630.jpg',
   },
   {
     name: 'Mark Dunn',
     role: 'Novelist',
-    image: 'https://images.gr-assets.com/authors/1318358942p8/9993.jpg',
+    image: 'https://images.gr-assets.com/authors/1318358942p4/9993.jpg',
   },
   {
     name: 'Philippa Gregory',
@@ -72,7 +74,7 @@ export default function PopularAutor() {
         >
           Popular authors
         </Typography>
-        <Typography className="mt-1 text-sm text-blue-gray-500">
+        <Typography className="mt-1 text-sm text-blue-gray-600">
           Meet some of the voices behind the books on our shelves.
         </Typography>
       </div>
@@ -86,10 +88,12 @@ export default function PopularAutor() {
                   src={author.image}
                   alt={author.name}
                   size="xxl"
+                  loading="lazy"
+                  decoding="async"
                   className="border-2 border-white"
                 />
               </div>
-              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-600">
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
                 {author.role}
               </p>
               <h3 className="mt-1 text-sm font-semibold text-blue-gray-900">

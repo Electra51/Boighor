@@ -1,11 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { FcGoogle } from 'react-icons/fc';
-import {
-  EnvelopeIcon,
-  LockClosedIcon,
-  ShieldCheckIcon,
-} from '@heroicons/react/24/outline';
+import EnvelopeIcon from '@heroicons/react/24/outline/EnvelopeIcon';
+import LockClosedIcon from '@heroicons/react/24/outline/LockClosedIcon';
+import ShieldCheckIcon from '@heroicons/react/24/outline/ShieldCheckIcon';
 import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '@material-tailwind/react';
 import toast from 'react-hot-toast';
@@ -136,7 +134,7 @@ export function RegisterForm() {
               {errors.password.message}
             </p>
           ) : (
-            <p className="mt-1.5 text-xs text-blue-gray-400">
+            <p className="mt-1.5 text-xs text-blue-gray-600">
               Use at least {MIN_PASSWORD_LENGTH} characters.
             </p>
           )}
@@ -185,7 +183,7 @@ export function RegisterForm() {
           <span className="w-full border-t border-blue-gray-100" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-white px-3 text-xs font-medium uppercase tracking-wider text-blue-gray-400">
+          <span className="bg-white px-3 text-xs font-medium uppercase tracking-wider text-blue-gray-600">
             or continue with
           </span>
         </div>

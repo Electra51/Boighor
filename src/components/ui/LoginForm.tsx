@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { FcGoogle } from 'react-icons/fc';
-import { EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import EnvelopeIcon from '@heroicons/react/24/outline/EnvelopeIcon';
+import LockClosedIcon from '@heroicons/react/24/outline/LockClosedIcon';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button, Input } from '@material-tailwind/react';
 import toast from 'react-hot-toast';
@@ -151,7 +152,7 @@ export function LoginForm() {
           <span className="w-full border-t border-blue-gray-100" />
         </div>
         <div className="relative flex justify-center">
-          <span className="bg-white px-3 text-xs font-medium uppercase tracking-wider text-blue-gray-400">
+          <span className="bg-white px-3 text-xs font-medium uppercase tracking-wider text-blue-gray-600">
             or continue with
           </span>
         </div>

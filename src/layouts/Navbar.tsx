@@ -1,12 +1,10 @@
-import {
-  ArrowRightOnRectangleIcon,
-  Bars3Icon,
-  BookOpenIcon,
-  ChevronDownIcon,
-  HeartIcon,
-  PlusIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline';
+import ArrowRightOnRectangleIcon from '@heroicons/react/24/outline/ArrowRightOnRectangleIcon';
+import Bars3Icon from '@heroicons/react/24/outline/Bars3Icon';
+import BookOpenIcon from '@heroicons/react/24/outline/BookOpenIcon';
+import ChevronDownIcon from '@heroicons/react/24/outline/ChevronDownIcon';
+import HeartIcon from '@heroicons/react/24/outline/HeartIcon';
+import PlusIcon from '@heroicons/react/24/outline/PlusIcon';
+import XMarkIcon from '@heroicons/react/24/outline/XMarkIcon';
 import {
   Button,
   IconButton,
@@ -199,7 +197,7 @@ export default function Navbar() {
                       }`}
                     >
                       <div className="px-3 py-2">
-                        <p className="text-[11px] font-medium uppercase tracking-wider text-blue-gray-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-blue-gray-600">
                           Signed in as
                         </p>
                         <p className="mt-0.5 truncate text-sm font-semibold text-blue-gray-900">
@@ -398,7 +396,7 @@ export default function Navbar() {
           </div>
 
           <div className="border-t border-blue-gray-100 px-5 py-4">
-            <p className="text-center text-[11px] font-medium uppercase tracking-[0.22em] text-blue-gray-300">
+            <p className="text-center text-[11px] font-medium uppercase tracking-[0.22em] text-blue-gray-600">
               Read · Collect · Repeat
             </p>
           </div>

@@ -1,10 +1,8 @@
-import {
-  ArrowRightIcon,
-  CalendarDaysIcon,
-  TagIcon,
-  TrashIcon,
-} from '@heroicons/react/24/outline';
-import { HeartIcon } from '@heroicons/react/24/solid';
+import ArrowRightIcon from '@heroicons/react/24/outline/ArrowRightIcon';
+import CalendarDaysIcon from '@heroicons/react/24/outline/CalendarDaysIcon';
+import TagIcon from '@heroicons/react/24/outline/TagIcon';
+import TrashIcon from '@heroicons/react/24/outline/TrashIcon';
+import HeartIcon from '@heroicons/react/24/solid/HeartIcon';
 import {
   Button,
   Card,
@@ -20,11 +18,14 @@ import {
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useNavigate } from 'react-router-dom';
+import { usePageTitle } from '../lib/usePageTitle';
 import { removeFromWishList } from '../redux/feature/wishList/wishlistSlice';
 import { useAppDispatch, useAppSelector } from '../redux/hook';
 import type { IBook } from '../types/globalTypes';
 
 export default function Wishlist() {
+  usePageTitle('My Wishlist');
+
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { wish } = useAppSelector((state) => state.wishlist);
@@ -53,7 +54,7 @@ export default function Wishlist() {
           >
             My wishlist
           </Typography>
-          <Typography className="mt-1 text-sm text-blue-gray-500">
+          <Typography className="mt-1 text-sm text-blue-gray-600">
             {wish.length > 0
               ? `${wish.length} book${wish.length === 1 ? '' : 's'} saved for later.`
               : 'Keep track of the books you want to read next.'}
@@ -81,7 +82,7 @@ export default function Wishlist() {
           >
             Your wishlist is empty
           </Typography>
-          <p className="mt-1 text-sm text-blue-gray-500">
+          <p className="mt-1 text-sm text-blue-gray-600">
             Save a book from the library and it will appear here.
           </p>
           <Button
@@ -109,6 +110,8 @@ export default function Wishlist() {
                 <img
                   src={book.image}
                   alt={book.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-gray-900/55 via-transparent to-transparent" />
@@ -129,18 +132,14 @@ export default function Wishlist() {
               </CardHeader>
 
               <CardBody className="flex flex-1 flex-col p-5">
-                <Typography
-                  variant="h6"
-                  color="blue-gray"
-                  className="line-clamp-2 !font-semibold !leading-snug"
-                >
+                <p className="line-clamp-2 text-base font-semibold leading-snug text-blue-gray-900">
                   {book.title}
-                </Typography>
-                <p className="mt-1 line-clamp-1 text-sm text-blue-gray-500">
+                </p>
+                <p className="mt-1 line-clamp-1 text-sm text-blue-gray-600">
                   by {book.author}
                 </p>
 
-                <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-blue-gray-400">
+                <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-blue-gray-600">
                   <span className="inline-flex items-center gap-1.5">
                     <CalendarDaysIcon className="h-4 w-4" />
                     {book.publication_date}

@@ -1,12 +1,10 @@
-import {
-  BanknotesIcon,
-  BookOpenIcon,
-  CalendarDaysIcon,
-  PhotoIcon,
-  PlusIcon,
-  TagIcon,
-  UserIcon,
-} from '@heroicons/react/24/outline';
+import BanknotesIcon from '@heroicons/react/24/outline/BanknotesIcon';
+import BookOpenIcon from '@heroicons/react/24/outline/BookOpenIcon';
+import CalendarDaysIcon from '@heroicons/react/24/outline/CalendarDaysIcon';
+import PhotoIcon from '@heroicons/react/24/outline/PhotoIcon';
+import PlusIcon from '@heroicons/react/24/outline/PlusIcon';
+import TagIcon from '@heroicons/react/24/outline/TagIcon';
+import UserIcon from '@heroicons/react/24/outline/UserIcon';
 import {
   Button,
   Card,
@@ -19,11 +17,14 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import BookPreviewCard from '../components/ui/BookPreviewCard';
+import { usePageTitle } from '../lib/usePageTitle';
 import { usePostAddBookMutation } from '../redux/api/apiSlice';
 import { addbooks } from '../redux/feature/addBook/addBookSlice';
 import { useAppDispatch } from '../redux/hook';
 
 export default function AddNewBook() {
+  usePageTitle('Add a Book');
+
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [image, setImage] = useState('');
@@ -65,7 +66,7 @@ export default function AddNewBook() {
         >
           Add a new book
         </Typography>
-        <Typography className="mt-1 text-sm text-blue-gray-500">
+        <Typography className="mt-1 text-sm text-blue-gray-600">
           Share a title with the Boighor collection.
         </Typography>
       </div>
@@ -166,7 +167,7 @@ export default function AddNewBook() {
         </Card>
 
         <div className="lg:sticky lg:top-24">
-          <div className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-blue-gray-400">
+          <div className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-blue-gray-600">
             Live preview
           </div>
           <BookPreviewCard

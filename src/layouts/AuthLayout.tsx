@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Card, Typography } from '@material-tailwind/react';
 import { Link } from 'react-router-dom';
-import { CheckIcon } from '@heroicons/react/24/solid';
+import CheckIcon from '@heroicons/react/24/solid/CheckIcon';
 import libraryImage from '../assets/images/2.webp';
 import navLogo from '../assets/images/navlogo.png.png';
 
@@ -45,12 +45,9 @@ export default function AuthLayout({
               <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-blue-100 ring-1 ring-inset ring-white/20">
                 Boighor
               </span>
-              <Typography
-                variant="h2"
-                className="!font-semibold !leading-tight text-white"
-              >
+              <p className="text-3xl font-semibold leading-tight text-white">
                 Find your next favorite story.
-              </Typography>
+              </p>
               <Typography className="text-base text-blue-100/80">
                 Explore a growing collection of books, share your thoughts, and
                 keep everything you love in one place.
@@ -70,7 +67,7 @@ export default function AuthLayout({
               </ul>
             </div>
 
-            <Typography className="text-xs uppercase tracking-[0.3em] text-blue-200/50">
+            <Typography className="text-xs uppercase tracking-[0.3em] text-blue-200/80">
               Read · Collect · Repeat
             </Typography>
           </div>
@@ -84,13 +81,13 @@ export default function AuthLayout({
 
             <div className="mb-8 space-y-2">
               <Typography
-                variant="h3"
+                variant="h1"
                 color="blue-gray"
-                className="!font-semibold"
+                className="!text-3xl !font-semibold"
               >
                 {title}
               </Typography>
-              <Typography className="text-sm text-blue-gray-500">
+              <Typography className="text-sm text-blue-gray-600">
                 {subtitle}
               </Typography>
             </div>
@@ -99,7 +96,7 @@ export default function AuthLayout({
               {children}
             </Card>
 
-            <div className="mt-6 text-center text-sm text-blue-gray-500">
+            <div className="mt-6 text-center text-sm text-blue-gray-600">
               {footer}
             </div>
           </div>

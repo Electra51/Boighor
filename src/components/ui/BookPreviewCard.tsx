@@ -1,9 +1,7 @@
-import { Card, CardBody, Typography } from '@material-tailwind/react';
-import {
-  CalendarDaysIcon,
-  PhotoIcon,
-  TagIcon,
-} from '@heroicons/react/24/outline';
+import { Card, CardBody } from '@material-tailwind/react';
+import CalendarDaysIcon from '@heroicons/react/24/outline/CalendarDaysIcon';
+import PhotoIcon from '@heroicons/react/24/outline/PhotoIcon';
+import TagIcon from '@heroicons/react/24/outline/TagIcon';
 
 interface IBookPreviewProps {
   title: string;
@@ -29,10 +27,12 @@ export default function BookPreviewCard({
           <img
             src={image}
             alt={title || 'Book cover preview'}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-blue-gray-300">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-blue-gray-600">
             <PhotoIcon className="h-10 w-10" />
             <span className="text-[11px] font-medium uppercase tracking-[0.18em]">
               Cover preview
@@ -46,18 +46,14 @@ export default function BookPreviewCard({
           <TagIcon className="h-3 w-3" />
           {genre || 'Genre'}
         </span>
-        <Typography
-          variant="h5"
-          color="blue-gray"
-          className="mt-3 line-clamp-2 !font-semibold !leading-snug"
-        >
+        <p className="mt-3 line-clamp-2 text-lg font-semibold leading-snug text-blue-gray-900">
           {title || 'Untitled book'}
-        </Typography>
-        <p className="mt-1 line-clamp-1 text-sm text-blue-gray-500">
+        </p>
+        <p className="mt-1 line-clamp-1 text-sm text-blue-gray-600">
           by {author || 'Author name'}
         </p>
 
-        <div className="mt-4 flex items-center gap-4 text-xs text-blue-gray-400">
+        <div className="mt-4 flex items-center gap-4 text-xs text-blue-gray-600">
           <span className="inline-flex items-center gap-1.5">
             <CalendarDaysIcon className="h-4 w-4" />
             {publication_date || 'Publication date'}

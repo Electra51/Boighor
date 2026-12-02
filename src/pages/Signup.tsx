@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { RegisterForm } from '../components/ui/RegisterForm';
 import AuthLayout from '../layouts/AuthLayout';
+import { usePageTitle } from '../lib/usePageTitle';
 
 export default function Signup() {
+  usePageTitle('Create Account');
+
   return (
     <AuthLayout
       title="Create your account"
@@ -20,7 +23,7 @@ export default function Signup() {
       }
     >
       <RegisterForm />
-      <p className="mt-6 text-center text-xs leading-5 text-blue-gray-400">
+      <p className="mt-6 text-center text-xs leading-5 text-blue-gray-600">
         By creating an account, you agree to Boighor&apos;s terms of service and
         privacy policy.
       </p>
