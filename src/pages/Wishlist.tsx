@@ -1,146 +1,203 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import {
+  ArrowRightIcon,
+  CalendarDaysIcon,
+  TagIcon,
+  TrashIcon,
+} from '@heroicons/react/24/outline';
+import { HeartIcon } from '@heroicons/react/24/solid';
+import {
+  Button,
   Card,
-  CardHeader,
   CardBody,
   CardFooter,
-  Typography,
-  Button,
-  IconButton,
-} from '@material-tailwind/react';
-import { HeartIcon, TrashIcon } from '@heroicons/react/24/solid';
-import { ArrowLongRightIcon } from '@heroicons/react/24/outline';
-import { useAppDispatch, useAppSelector } from '../redux/hook';
-import { IBook } from '../types/globalTypes';
-import { Fragment, useState } from 'react';
-import {
+  CardHeader,
   Dialog,
-  DialogHeader,
   DialogBody,
   DialogFooter,
+  DialogHeader,
+  Typography,
 } from '@material-tailwind/react';
+import { useState } from 'react';
+import toast from 'react-hot-toast';
+import { Link, useNavigate } from 'react-router-dom';
 import { removeFromWishList } from '../redux/feature/wishList/wishlistSlice';
-import { useGetWishlistQuery } from '../redux/api/apiSlice';
+import { useAppDispatch, useAppSelector } from '../redux/hook';
+import type { IBook } from '../types/globalTypes';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, no-empty-pattern
-export default function Wishlist({}) {
-  const { data, isLoading, error } = useGetWishlistQuery(undefined);
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  console.log(data?.data);
-  console.log(isLoading);
-  console.log(error);
-
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-  const productsData = data?.data;
-  console.log(productsData)
-   
+export default function Wishlist() {
   const dispatch = useAppDispatch();
-  const [open, setOpen] = useState(false);
-
-  const handleOpen = () => setOpen(!open);
+  const navigate = useNavigate();
   const { wish } = useAppSelector((state) => state.wishlist);
-  console.log('wish', wish);
+  const [bookToRemove, setBookToRemove] = useState<IBook | null>(null);
 
-  const handleRemoveBook = (value: IBook) => {
-    dispatch(removeFromWishList(value));
+  const handleConfirmRemove = () => {
+    if (!bookToRemove) return;
+
+    dispatch(removeFromWishList(bookToRemove));
+    toast.success('Removed from wishlist');
+    setBookToRemove(null);
   };
 
   return (
-    <div className="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
-      {wish?.map((value: IBook) => (
-        <Card className="w-full max-w-[26rem] shadow-lg" key={value?._id}>
-          <CardHeader floated={false} color="blue-gray">
-            <img src={value?.image} alt="ui/ux review check" />
-            <div className="to-bg-black-10 absolute inset-0 h-full w-full bg-gradient-to-tr from-transparent via-transparent to-black/60 " />
-          </CardHeader>
-
-          <CardBody>
-            <div className="mb-3 flex items-center justify-between">
-              <Typography
-                variant="h5"
-                color="blue-gray"
-                className="font-medium"
-              >
-                {value?.title}
-              </Typography>
-              {/* <Typography
+    <div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
+            <HeartIcon className="h-4 w-4" />
+            Saved books
+          </span>
+          <Typography
+            variant="h1"
             color="blue-gray"
-            className="flex items-center gap-1.5 font-normal"
+            className="mt-3 !text-3xl !font-semibold sm:!text-4xl"
           >
-              <Typography className="font-normal">{card?.publication_date}</Typography>
-          </Typography> */}
+            My wishlist
+          </Typography>
+          <Typography className="mt-1 text-sm text-blue-gray-500">
+            {wish.length > 0
+              ? `${wish.length} book${wish.length === 1 ? '' : 's'} saved for later.`
+              : 'Keep track of the books you want to read next.'}
+          </Typography>
+        </div>
 
-              <IconButton
-                size="sm"
-                color="red"
-                variant="text"
-                className="rounded-full"
+        <Link
+          to="/allbook"
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-gray-200 px-4 py-2 text-sm font-medium text-blue-gray-700 transition-colors duration-200 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+        >
+          Browse books
+          <ArrowRightIcon className="h-4 w-4" />
+        </Link>
+      </div>
+
+      {wish.length === 0 ? (
+        <div className="rounded-3xl border border-dashed border-blue-gray-200 bg-white px-6 py-20 text-center">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-blue-50 text-blue-600">
+            <HeartIcon className="h-7 w-7" />
+          </span>
+          <Typography
+            variant="h4"
+            color="blue-gray"
+            className="mt-5 !text-xl !font-semibold"
+          >
+            Your wishlist is empty
+          </Typography>
+          <p className="mt-1 text-sm text-blue-gray-500">
+            Save a book from the library and it will appear here.
+          </p>
+          <Button
+            size="lg"
+            color="blue"
+            variant="gradient"
+            className="mt-6 rounded-full px-6 !font-medium"
+            onClick={() => navigate('/allbook')}
+          >
+            Browse books
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {wish.map((book) => (
+            <Card
+              key={book._id}
+              className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-blue-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-gray-900/10"
+            >
+              <CardHeader
+                floated={false}
+                shadow={false}
+                className="relative m-0 aspect-[3/4] overflow-hidden rounded-none"
               >
-                <HeartIcon className="h-6 w-6" />
-              </IconButton>
-            </div>
-            <div className="mb-3 flex items-center justify-between">
-              <Fragment>
-                <IconButton
-                  onClick={handleOpen}
-                  variant="text"
-                  size="sm"
-                  color="gray"
-                  className="rounded-full"
+                <img
+                  src={book.image}
+                  alt={book.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-gray-900/55 via-transparent to-transparent" />
+
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-blue-700 shadow-sm backdrop-blur">
+                  <TagIcon className="h-3 w-3" />
+                  {book.genre}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setBookToRemove(book)}
+                  aria-label={`Remove ${book.title} from wishlist`}
+                  className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-red-500 shadow-md backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-white"
                 >
-                  <TrashIcon className="h-6 w-6" />
-                </IconButton>
-                <Dialog open={open} handler={handleOpen}>
-                  <DialogHeader>Title:{value?.title}</DialogHeader>
-                  <DialogBody divider>
-                    Are you sure remove it from wishList?
-                  </DialogBody>
-                  <DialogFooter>
-                    <Button
-                      variant="text"
-                      color="red"
-                      onClick={handleOpen}
-                      className="mr-1"
-                    >
-                      <span>Cancel</span>
-                    </Button>
+                  <TrashIcon className="h-5 w-5" />
+                </button>
+              </CardHeader>
 
-                    <Button
-                      variant="gradient"
-                      color="green"
-                      onClick={() => handleRemoveBook(value)}
-                    >
-                      <span>Confirm</span>
-                    </Button>
-                  </DialogFooter>
-                </Dialog>
-              </Fragment>
-              <Typography color="gray">Author: {value?.author}</Typography>
+              <CardBody className="flex flex-1 flex-col p-5">
+                <Typography
+                  variant="h6"
+                  color="blue-gray"
+                  className="line-clamp-2 !font-semibold !leading-snug"
+                >
+                  {book.title}
+                </Typography>
+                <p className="mt-1 line-clamp-1 text-sm text-blue-gray-500">
+                  by {book.author}
+                </p>
 
-              <Typography
-                color="blue-gray"
-                className="flex items-center gap-1.5 font-normal"
-              >
-                Genre: {value?.genre}
-              </Typography>
-            </div>
-          </CardBody>
-          <CardFooter className="pt-3">
-            <a href="#" className="inline-block">
-              <Button
-                size="sm"
-                variant="text"
-                className="flex items-center gap-2"
-              >
-                Learn More
-                <ArrowLongRightIcon strokeWidth={2} className="w-4 h-4" />
-              </Button>
-            </a>
-          </CardFooter>
-        </Card>
-      ))}
+                <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-blue-gray-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDaysIcon className="h-4 w-4" />
+                    {book.publication_date}
+                  </span>
+                </div>
+              </CardBody>
+
+              <CardFooter className="p-5 pt-0">
+                <Link
+                  to={`/bookdetail/${book._id}`}
+                  state={{ data: book }}
+                  className="flex w-full items-center justify-between rounded-xl bg-blue-gray-50 px-4 py-2.5 text-sm font-medium text-blue-gray-700 transition-colors duration-200 hover:bg-blue-50 hover:text-blue-700"
+                >
+                  View details
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      <Dialog
+        open={Boolean(bookToRemove)}
+        handler={() => setBookToRemove(null)}
+        className="rounded-2xl"
+      >
+        <DialogHeader className="text-lg font-semibold text-blue-gray-900">
+          Remove from wishlist
+        </DialogHeader>
+        <DialogBody divider className="text-sm text-blue-gray-600">
+          Remove{' '}
+          <span className="font-semibold text-blue-gray-900">
+            {bookToRemove?.title}
+          </span>{' '}
+          from your wishlist?
+        </DialogBody>
+        <DialogFooter>
+          <Button
+            variant="text"
+            color="blue-gray"
+            onClick={() => setBookToRemove(null)}
+            className="mr-1"
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="gradient"
+            color="red"
+            onClick={handleConfirmRemove}
+            className="flex items-center gap-2"
+          >
+            <TrashIcon className="h-4 w-4" />
+            Remove
+          </Button>
+        </DialogFooter>
+      </Dialog>
     </div>
   );
 }

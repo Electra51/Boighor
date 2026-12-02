@@ -48,5 +48,10 @@ export interface ICommentArgs {
 export interface IRegisterPayload {
   email: string;
   password: string;
-  confirmPassword: string;
+  'confirm-password': string;
+}
+
+export interface IRegisterResponse {
+  acknowledged: boolean;
+  insertedId: string;
 }

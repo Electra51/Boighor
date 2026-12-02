@@ -1,144 +1,327 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import {
+  ArrowLeftIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  PencilSquareIcon,
+  StarIcon,
+  TagIcon,
+  TrashIcon,
+} from '@heroicons/react/24/outline';
+import { HeartIcon } from '@heroicons/react/24/solid';
+import {
+  Button,
   Dialog,
   DialogBody,
   DialogFooter,
   DialogHeader,
+  IconButton,
   Typography,
 } from '@material-tailwind/react';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import BookReview from '../components/ui/BookReview';
 import {
   useDeleteBookMutation,
   useGetBookDetailQuery,
+  useGetRecentBooksQuery,
 } from '../redux/api/apiSlice';
-import { Link, useParams } from 'react-router-dom';
-import { HeartIcon } from '@heroicons/react/24/solid';
-import { Button } from '@material-tailwind/react';
-import { IconButton } from '@material-tailwind/react';
-
-import BookReview from '../components/ui/BookReview';
-import { Fragment, useState } from 'react';
-import { IBook } from '../types/globalTypes';
-import { toast } from 'react-hot-toast';
-import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../redux/hook';
+import type { IBook } from '../types/globalTypes';
+
 export default function BookDetail() {
   const { id } = useParams();
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unused-vars
-  const { data, isLoading, error } = useGetBookDetailQuery(id as string);
-  console.log(isLoading)
-   console.log(error)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  console.log('kk', data);
+  const location = useLocation();
+  const { data, isLoading } = useGetBookDetailQuery(id as string);
 
-  const [open, setOpen] = useState(false);
+  const stateBook = (location.state as { data?: IBook } | null)?.data;
+  const queryBook =
+    data && typeof data === 'object' && data.title ? data : undefined;
+
+  // /book/:id returns an empty (often cached/304) body for books that only
+  // exist in /getbooks, so look them up in the recent books list as a fallback.
+  const { data: recentData, isLoading: isRecentLoading } =
+    useGetRecentBooksQuery(undefined, {
+      skip: Boolean(queryBook || stateBook),
+    });
+
+  const recentBook = recentData?.data.find((item) => item._id === id);
+  const book = queryBook ?? stateBook ?? recentBook;
+
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(book?.image) && !imageFailed;
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [id]);
+
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const navigate = useNavigate();
-  const handleOpen = () => setOpen(!open);
-  const [deleteBook, ss] = useDeleteBookMutation();
-  console.log(ss)
- const { user } = useAppSelector((state) => state.user);
-  const handleRemoveBook = (data: IBook) => {
-    const options = {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      id: id as string,
-      data: data!,
+  const [deleteBook] = useDeleteBookMutation();
+  const { user } = useAppSelector((state) => state.user);
 
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
+  const handleOpen = () => setIsDeleteOpen((previous) => !previous);
+
+  const handleRemoveBook = (book: IBook) => {
+    const options = {
+      id: id as string,
+      data: book,
     };
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    deleteBook(options);
+
+    void deleteBook(options);
     toast.success('Successfully Deleted');
     navigate('/allbook');
-    // useEffect(() => {
-    //   if (user.email && !isLoading) {
-    //     navigate('/');
-    //   }
-    // // eslint-disable-next-line react-hooks/exhaustive-deps
-    // }, [user.email, isLoading]);
   };
 
-  return (
-    <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-10">
-      <div>
-        <img
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-          src={data?.image}
-          className="w-full h-full object-cover"
-        />
+  if (!book && (isLoading || isRecentLoading)) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8">
+        <div className="grid animate-pulse gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+          <div className="aspect-[3/4] w-full rounded-3xl bg-blue-gray-100" />
+          <div className="space-y-4 pt-4">
+            <div className="h-6 w-24 rounded-full bg-blue-gray-100" />
+            <div className="h-10 w-3/4 rounded-full bg-blue-gray-100" />
+            <div className="h-4 w-1/3 rounded-full bg-blue-gray-100" />
+            <div className="h-28 w-full rounded-2xl bg-blue-gray-100" />
+            <div className="h-12 w-40 rounded-full bg-blue-gray-100" />
+          </div>
+        </div>
       </div>
-      <div>
-        {' '}
-        <Typography variant="h4" color="blue-gray" className="mb-2">
-          {data?.title}
-        </Typography>
-          <IconButton
-          size="sm"
-          color="gray"
-          variant="text"
-          className="rounded-full"
+    );
+  }
+
+  if (!book) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-24 text-center lg:px-8">
+        <Typography
+          variant="h3"
+          color="blue-gray"
+          className="!text-2xl !font-semibold"
         >
-          <HeartIcon className="h-6 w-6" />
-        </IconButton>
-        <Typography color="gray" className="font-normal mb-8">
-          Author: {data?.author}
+          We couldn&apos;t load this book
         </Typography>
-        <Typography color="gray" className="font-normal mb-8">
-          publication Date: {data?.publication_date}
+        <Typography className="mt-2 text-sm text-blue-gray-500">
+          It may have been removed, or the link is incorrect.
         </Typography>
-        <Typography color="gray" className="font-normal mb-8">
-          Genre: {data?.genre}
-        </Typography>
-         <Typography color="gray" className="font-normal mb-8">
-          Description: {data?.description}
-        </Typography>
-         <Button className="mr-3">Read</Button>
-
-        {user?.email && (
-              <Link to="/editbook" state={{ data }}>
-          <Button className="mr-3">Edit</Button>
+        <Link
+          to="/allbook"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700"
+        >
+          <ArrowLeftIcon className="h-4 w-4" />
+          Back to all books
         </Link>
-            )}
-        {/* <Link to="/editbook" state={{ data }}>
-          <Button className="mr-3">Edit</Button>
-        </Link> */}
-         {user?.email && (
-              
-         <Fragment>
-          <Button onClick={handleOpen}>Delete</Button>
-          <Dialog open={open} handler={handleOpen}>
-            <DialogHeader>
-              Title:
-              {data?.title}
-            </DialogHeader>
-            <DialogBody divider>
-              Are you sure delete {data?.title} ? Please Confirm it.
-            </DialogBody>
-            <DialogFooter>
-              <Button
-                variant="text"
-                color="red"
-                onClick={handleOpen}
-                className="mr-1"
-              >
-                <span>Cancel</span>
-              </Button>
-
-              <Button
-                variant="gradient"
-                color="green"
-                // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument
-                onClick={() => handleRemoveBook(data!)}
-              >
-                <span>Confirm</span>
-              </Button>
-            </DialogFooter>
-          </Dialog>
-        </Fragment>
-       
-            )}
-        
       </div>
-      <BookReview id={id!} />
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl py-8">
+      <Link
+        to="/allbook"
+        className="inline-flex items-center gap-2 text-sm font-medium text-blue-gray-500 transition-colors duration-200 hover:text-blue-700"
+      >
+        <ArrowLeftIcon className="h-4 w-4" />
+        Back to all books
+      </Link>
+
+      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start xl:gap-14">
+        <div className="lg:sticky lg:top-24">
+          <div className="relative overflow-hidden rounded-3xl border border-blue-gray-100 bg-white shadow-xl shadow-blue-gray-900/10">
+            {showImage ? (
+              <img
+                src={book.image}
+                alt={book.title}
+                onError={() => setImageFailed(true)}
+                className="aspect-[3/4] w-full object-cover"
+              />
+            ) : (
+              <div className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-3 bg-blue-gray-50 px-8 text-center text-blue-gray-300">
+                <BookOpenIcon className="h-10 w-10" />
+                <span className="text-xs font-medium uppercase tracking-[0.15em]">
+                  {book.title}
+                </span>
+              </div>
+            )}
+            <IconButton
+              size="sm"
+              variant="text"
+              color="gray"
+              aria-label="Save to wishlist"
+              className="absolute right-4 top-4 rounded-full bg-white/90 shadow-md backdrop-blur transition-colors hover:bg-white"
+            >
+              <HeartIcon className="h-5 w-5 text-red-500" />
+            </IconButton>
+          </div>
+        </div>
+
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
+            <TagIcon className="h-4 w-4" />
+            {book.genre}
+          </span>
+
+          <Typography
+            variant="h1"
+            color="blue-gray"
+            className="mt-4 !text-3xl !font-semibold !leading-tight sm:!text-4xl"
+          >
+            {book.title}
+          </Typography>
+
+          <Typography className="mt-2 text-base text-blue-gray-500">
+            by{' '}
+            <span className="font-medium text-blue-gray-700">
+              {book.author}
+            </span>
+          </Typography>
+
+          <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-blue-gray-100 bg-blue-gray-50/60 p-4 sm:grid-cols-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-blue-600 shadow-sm">
+                <CalendarDaysIcon className="h-4 w-4" />
+              </span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                  Published
+                </dt>
+                <dd className="text-sm font-medium text-blue-gray-900">
+                  {book.publication_date}
+                </dd>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-blue-600 shadow-sm">
+                <TagIcon className="h-4 w-4" />
+              </span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                  Genre
+                </dt>
+                <dd className="text-sm font-medium text-blue-gray-900">
+                  {book.genre}
+                </dd>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-amber-500 shadow-sm">
+                <StarIcon className="h-4 w-4" />
+              </span>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-blue-gray-400">
+                  Rating
+                </dt>
+                <dd className="text-sm font-medium text-blue-gray-900">
+                  {book.rating ? `${book.rating} / 5` : 'Not rated'}
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <div className="mt-6 rounded-2xl border border-blue-gray-100 bg-white p-6 shadow-sm">
+            <Typography
+              variant="h5"
+              color="blue-gray"
+              className="!font-semibold"
+            >
+              About this book
+            </Typography>
+            <Typography className="mt-2 text-sm leading-relaxed text-blue-gray-600">
+              {book.description}
+            </Typography>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button
+              size="lg"
+              color="blue"
+              variant="gradient"
+              className="rounded-full px-7 !font-medium"
+            >
+              Read now
+            </Button>
+
+            {user.email && (
+              <Button
+                size="lg"
+                variant="outlined"
+                color="blue-gray"
+                className="flex items-center gap-2 rounded-full px-6 !font-medium"
+                onClick={() => navigate('/editbook', { state: { data: book } })}
+              >
+                <PencilSquareIcon className="h-4 w-4" />
+                Edit
+              </Button>
+            )}
+
+            {user.email && (
+              <>
+                <Button
+                  size="lg"
+                  variant="outlined"
+                  color="red"
+                  className="flex items-center gap-2 rounded-full px-6 !font-medium"
+                  onClick={handleOpen}
+                >
+                  <TrashIcon className="h-4 w-4" />
+                  Delete
+                </Button>
+
+                <Dialog
+                  open={isDeleteOpen}
+                  handler={handleOpen}
+                  className="rounded-2xl"
+                >
+                  <DialogHeader className="text-lg font-semibold text-blue-gray-900">
+                    Delete book
+                  </DialogHeader>
+                  <DialogBody divider className="text-sm text-blue-gray-600">
+                    Are you sure you want to delete{' '}
+                    <span className="font-semibold text-blue-gray-900">
+                      {book.title}
+                    </span>
+                    ? This action cannot be undone.
+                  </DialogBody>
+                  <DialogFooter>
+                    <Button
+                      variant="text"
+                      color="blue-gray"
+                      onClick={handleOpen}
+                      className="mr-1"
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      variant="gradient"
+                      color="red"
+                      onClick={() => handleRemoveBook(book)}
+                      className="flex items-center gap-2"
+                    >
+                      <TrashIcon className="h-4 w-4" />
+                      Delete
+                    </Button>
+                  </DialogFooter>
+                </Dialog>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <section className="mt-16 rounded-3xl bg-white shadow-sm">
+        <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-700">
+          Reader reviews
+        </span>
+        <Typography
+          variant="h2"
+          color="blue-gray"
+          className="mt-3 !text-xl !font-semibold sm:!text-2xl"
+        >
+          Reviews &amp; comments
+        </Typography>
+        <BookReview id={id!} />
+      </section>
     </div>
   );
 }

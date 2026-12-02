@@ -1,8 +1,6 @@
 vite.config.ts
 BookReview.tsx
-LoginForm.tsx
 PopularAutor.tsx
-RegisterForm.tsx
 SingleCard.tsx
 AddNewBook.tsx
 AllBook.tsx

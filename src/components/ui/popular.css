@@ -1,0 +1,38 @@
+.popular-authors .slick-dots {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.popular-authors .slick-dots li {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+.popular-authors .slick-dots li button {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: #cfd8dc;
+  opacity: 1;
+  text-indent: -9999px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.popular-authors .slick-dots li button::before {
+  content: '';
+  display: none;
+}
+
+.popular-authors .slick-dots li button:hover {
+  background-color: #90a4ae;
+}
+
+.popular-authors .slick-dots li.slick-active button {
+  width: 1.75rem;
+  background-color: #1e88e5;
+}

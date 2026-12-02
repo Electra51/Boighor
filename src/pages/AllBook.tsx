@@ -1,118 +1,193 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button } from '@material-tailwind/react';
+import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import {
+  Button,
+  Input,
+  Option,
+  Select,
+  Typography,
+} from '@material-tailwind/react';
+import { useMemo, useState } from 'react';
 import SingleCard from '../components/ui/SingleCard';
 import { useGetBooksQuery } from '../redux/api/apiSlice';
-import { IBook } from '../types/globalTypes';
-import { useNavigate } from 'react-router-dom';
-import { Input } from '@material-tailwind/react';
-import { BsSearch } from 'react-icons/bs';
-import { Select, Option } from '@material-tailwind/react';
-import { useEffect, useState } from 'react';
-import { useAppSelector } from '../redux/hook';
-// eslint-disable-next-line @typescript-eslint/no-unused-vars, no-empty-pattern
-export default function AllBook({}) {
 
-  const [allItem, setAllItem] = useState<IBook[]>([]);
-  const [filterData, seFilterData] = useState<IBook[]>([]);
-   const [query, setQuery] = useState('');
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unused-vars
-  const { data, isLoading, error } = useGetBooksQuery(undefined);
-  console.log(isLoading)
-   console.log(error)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+const SKELETON_ITEMS = Array.from({ length: 8 }, (_, index) => index);
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access
-  // const productsData = data?.data;
-  // setAllItem(productsData);
-  
-  // const [holdItem, setHoldItem] = useState([]);
+export default function AllBook() {
+  const { data, isLoading, isError, refetch } = useGetBooksQuery(undefined);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedGenre, setSelectedGenre] = useState('all');
 
-  const navigate = useNavigate();
+  const books = useMemo(() => data?.data ?? [], [data?.data]);
 
-  const handleNavigate = () => {
-    navigate('/addnewbook');
+  const genres = useMemo(
+    () => Array.from(new Set(books.map((book) => book.genre))).sort(),
+    [books]
+  );
+
+  const genreOptions = [
+    <Option key="all" value="all">
+      All genres
+    </Option>,
+    ...genres.map((genre) => (
+      <Option key={genre} value={genre}>
+        {genre}
+      </Option>
+    )),
+  ];
+
+  const filteredBooks = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return books.filter((book) => {
+      const matchesQuery =
+        query.length === 0 ||
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query) ||
+        book.genre.toLowerCase().includes(query);
+      const matchesGenre =
+        selectedGenre === 'all' || book.genre === selectedGenre;
+
+      return matchesQuery && matchesGenre;
+    });
+  }, [books, searchQuery, selectedGenre]);
+
+  const hasActiveFilters = searchQuery.length > 0 || selectedGenre !== 'all';
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSelectedGenre('all');
   };
-const { user } = useAppSelector((state) => state.user);
-  // console.log('productsData: ', productsData);
-
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
-     setAllItem(data?.data ?? []);
-     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-     seFilterData(data?.data ?? []);
-    console.log('seFilterData ',filterData);
-    
-   
-  }, [data?.data]);
-
-  // console.log('holdItem', holdItem);
-
-  // setHoldItem(data);
-  // useEffect(() => {
-  //   let filterData: any = [];
-  //   filterData = productsData?.filter((i: any) =>
-  //     i.author.toLowerCase().includes(searchItem)
-  //   );
-  //   setHoldItem(filterData);
-  // }, [searchItem]);
-
-  const handleSearch=(event:any)=>{
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const getSearch =event.target.value;
-    console.log(
-      getSearch
-    )
-   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-   setQuery(getSearch);
-
-
-   if(getSearch.length > 0){
-// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-const getSearch=event.target.value;
-const searchdata= allItem.filter( (item:any) => item.author.toLowerCase().includes(getSearch));
- setAllItem(searchdata)
-  } else{
-    setAllItem(filterData)
-  }
-
-  }
-
 
   return (
-    <div className='mt-6'>
-      <div className="flex justify-between mb-8">
-          {user?.email && (
-              <Button onClick={handleNavigate}>Add Book</Button>
-            )}
-        
-        <div className="w-72">
-          <Input
-            // onChange={(e) => setSearchItem(e.target.value.toLowerCase())}
-            // onChange={(e) => setSearch(e.target.value)}
-            label="Search by title, author and genre"
-           defaultValue={query}
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-           onChange={(e:any)=>handleSearch(e)}
-            icon={<BsSearch />}
-          />
+    <div className="mx-auto max-w-7xl px-4 py-8">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Typography
+            variant="h1"
+            color="blue-gray"
+            className="mt-3 !text-3xl !font-semibold sm:!text-4xl"
+          >
+            All books
+          </Typography>
+          <Typography className="mt-1 text-sm text-blue-gray-500">
+            Browse the full Boighor collection and find your next favourite
+            read.
+          </Typography>
         </div>
-        <div className="w-72">
-          <Select label="Filter by genre and year">
-            <Option>Material Tailwind HTML</Option>
-            <Option>Material Tailwind React</Option>
-            <Option>Material Tailwind Vue</Option>
-            <Option>Material Tailwind Angular</Option>
-            <Option>Material Tailwind Svelte</Option>
+      </div>
+
+      <div className="mb-6">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+          <Input
+            size="lg"
+            label="Search by title, author, or genre"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            icon={<MagnifyingGlassIcon className="h-5 w-5" />}
+            className=""
+          />
+          <Select
+            size="lg"
+            label="Genre"
+            value={selectedGenre}
+            onChange={(value) => setSelectedGenre(value ?? 'all')}
+            selected={() =>
+              selectedGenre === 'all' ? 'All genres' : selectedGenre
+            }
+            className=" "
+          >
+            {genreOptions}
           </Select>
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {allItem?.map((card: IBook) => (
-          <SingleCard card={card} />
-        ))}
-      </div>
+      {!isLoading && !isError && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-blue-gray-500">
+          <p>
+            Showing{' '}
+            <span className="font-semibold text-blue-gray-900">
+              {filteredBooks.length}
+            </span>{' '}
+            of {books.length} books
+          </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium text-blue-700 transition-colors hover:bg-blue-50"
+            >
+              <XMarkIcon className="h-4 w-4" />
+              Clear filters
+            </button>
+          )}
+        </div>
+      )}
+
+      {isLoading ? (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {SKELETON_ITEMS.map((item) => (
+            <div
+              key={item}
+              className="animate-pulse overflow-hidden rounded-2xl border border-blue-gray-100 bg-white shadow-sm"
+            >
+              <div className="aspect-[3/4] w-full bg-blue-gray-100" />
+              <div className="space-y-3 p-5">
+                <div className="h-4 w-3/4 rounded-full bg-blue-gray-100" />
+                <div className="h-3 w-1/2 rounded-full bg-blue-gray-100" />
+                <div className="h-3 w-2/3 rounded-full bg-blue-gray-100" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : isError ? (
+        <div className="rounded-2xl border border-red-100 bg-red-50 px-6 py-14 text-center">
+          <p className="text-sm font-medium text-red-600">
+            We couldn&apos;t load the library right now.
+          </p>
+          <p className="mt-1 text-sm text-red-500/80">
+            Check your connection and try again.
+          </p>
+          <Button
+            size="sm"
+            color="blue"
+            variant="gradient"
+            className="mt-4 rounded-full"
+            onClick={() => {
+              void refetch();
+            }}
+          >
+            Try again
+          </Button>
+        </div>
+      ) : filteredBooks.length === 0 ? (
+        <div className="rounded-2xl border border-blue-gray-100 bg-white px-6 py-16 text-center">
+          <p className="text-base font-semibold text-blue-gray-900">
+            {hasActiveFilters ? 'No books match your search' : 'No books yet'}
+          </p>
+          <p className="mt-1 text-sm text-blue-gray-500">
+            {hasActiveFilters
+              ? 'Try a different keyword or genre.'
+              : 'New titles will appear here soon.'}
+          </p>
+          {hasActiveFilters && (
+            <Button
+              size="sm"
+              variant="outlined"
+              color="blue-gray"
+              className="mt-4 rounded-full"
+              onClick={handleResetFilters}
+            >
+              Clear filters
+            </Button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredBooks.map((book) => (
+            <SingleCard key={book._id} card={book} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
