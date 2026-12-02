@@ -10,14 +10,18 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   CalendarDaysIcon,
+  HeartIcon as HeartIconOutline,
   TagIcon,
 } from '@heroicons/react/24/outline';
-import { HeartIcon } from '@heroicons/react/24/solid';
+import { HeartIcon as HeartIconSolid } from '@heroicons/react/24/solid';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { usePostWishListMutation } from '../../redux/api/apiSlice';
-import { addToWishList } from '../../redux/feature/wishList/wishlistSlice';
-import { useAppDispatch } from '../../redux/hook';
+import {
+  addToWishList,
+  removeFromWishList,
+} from '../../redux/feature/wishList/wishlistSlice';
+import { useAppDispatch, useAppSelector } from '../../redux/hook';
 import type { IBook } from '../../types/globalTypes';
 
 interface IProps {
@@ -27,10 +31,18 @@ interface IProps {
 export default function SingleCard({ card }: IProps) {
   const dispatch = useAppDispatch();
   const [postWishList] = usePostWishListMutation();
+  const { wish } = useAppSelector((state) => state.wishlist);
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(card.image) && !imageFailed;
+  const isWishlisted = wish.some((item) => item._id === card._id);
 
-  const handleAddBook = () => {
+  const handleToggleWishlist = () => {
+    if (isWishlisted) {
+      dispatch(removeFromWishList(card));
+      toast.success('Removed from wishlist');
+      return;
+    }
+
     dispatch(addToWishList(card));
     void postWishList(card);
     toast.success('Added to wishlist');
@@ -69,11 +81,24 @@ export default function SingleCard({ card }: IProps) {
 
         <button
           type="button"
-          onClick={handleAddBook}
-          aria-label={`Add ${card.title} to wishlist`}
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-red-500 shadow-md backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-white"
+          onClick={handleToggleWishlist}
+          aria-label={
+            isWishlisted
+              ? `Remove ${card.title} from wishlist`
+              : `Add ${card.title} to wishlist`
+          }
+          aria-pressed={isWishlisted}
+          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 shadow-md backdrop-blur transition-all duration-200 hover:scale-105 hover:bg-white ${
+            isWishlisted
+              ? 'text-red-500'
+              : 'text-blue-gray-400 hover:text-red-500'
+          }`}
         >
-          <HeartIcon className="h-5 w-5" />
+          {isWishlisted ? (
+            <HeartIconSolid className="h-5 w-5" />
+          ) : (
+            <HeartIconOutline className="h-5 w-5" />
+          )}
         </button>
       </CardHeader>
 
