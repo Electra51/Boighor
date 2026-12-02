@@ -14,8 +14,40 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 
 ---
 
+## Preview
+
+### Home
+![Boighor home page with hero carousel and recently added books](docs/screenshots/home.webp)
+
+### All Books
+![All Books page with live search, genre filter and book cards](docs/screenshots/all-books.webp)
+
+### Book Details
+![Book detail page with cover, metadata, description and reviews](docs/screenshots/book-detail.webp)
+
+### Authentication
+<p align="center">
+  <img
+    src="docs/screenshots/login.webp"
+    alt="Boighor sign in page with email and Google options"
+    width="760"
+  />
+</p>
+
+### Mobile navigation
+<p align="center">
+  <img
+    src="docs/screenshots/mobile-navigation.webp"
+    alt="Boighor mobile navigation drawer"
+    width="320"
+  />
+</p>
+
+---
+
 ## Table of Contents
 
+- [Preview](#preview)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Architecture](#architecture)
@@ -105,6 +137,7 @@ Built with **React 18 + TypeScript + Vite**, **Redux Toolkit / RTK Query**, **Ta
 
 ```text
 boighor/
+├── docs/screenshots/           # README preview images (WebP)
 ├── public/
 │   ├── favicon.png             # App logo used as favicon
 │   ├── robots.txt
